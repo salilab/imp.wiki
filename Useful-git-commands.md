@@ -7,3 +7,5 @@ Show the branches in the log
 Show which words change in the diff
 `git diff --word-diff`
 
+Clean out unknown files from repository
+`git clean -f -d -x`
