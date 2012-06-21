@@ -1,1 +1,0 @@
-This is an experimental repository for figuring out how to work with IMP and git.
