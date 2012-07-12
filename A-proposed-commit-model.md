@@ -1,7 +1,9 @@
 Using git gives us a bit more flexibility in our commit model than svn since it is easy to share patches and use other people's patches. As a result, I suggest we move to a slightly more controlled commit model.
 
 Let's divide commits into two types:
+
 1. ones that patch a single module
+
 1. ones that change an API or fix a repeated bug across all of IMP
 
 In both cases, changes should be made in a feature branch (`git flow start feature my_change`) and the feature branch pushed to some shared location (such as the IMP git repository) with `git flow feature publish my_change`.
