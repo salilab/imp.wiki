@@ -22,6 +22,6 @@ Now start using git.
 
 1. Do `git commit -m "a long message describing the change" [files]` to commit your files. You can do this as many times as you want (and should do it frequently).
 
-1. When you are read to share it with other people, do `git flow feature publish origin mybranch` which will push it to github.
+1. When you are read to share it with other people, do `git flow feature publish what_i_am_doing` which will push it to github.
 
 1. You can now share your changes with anyone by pointing them at https://github.com/username/imp/tree/feature/what_i_am_doing
