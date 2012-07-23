@@ -14,4 +14,10 @@ Setup standards checks and file exclusions
 
 1. `cp tools/git/info/exclude .git/info/`
 
-Now start using git. Make a feature branch for your work with `git flow feature start mybranch`. When you are read to share it with other people, do `git flow feature publish origin mybranch` which will push it to github.
+Now start using git. 
+
+1. Make a feature branch for your work with `git flow feature start my_name_what_i_am_doing`.
+
+1. Do `git commit -m "a long message describing the change" [files]` to commit your files. You can do this as many times as you want (and should do it frequently).
+
+1. When you are read to share it with other people, do `git flow feature publish origin mybranch` which will push it to github.
