@@ -18,7 +18,7 @@ Now start using git.
 
 1. Make a feature branch for your work with `git flow feature start what_i_am_doing`.
 
-1. Do `git commit -m "a long message describing the change" [files]` to commit your files. You can do this as many times as you want (and should do it frequently).
+1. Do `git commit [files]` to commit your files. An editor will open up for your commit message. Your message should be a short, one line description, a blank line and then a longer description including why the changes were made. You can do this as many times as you want (and should do it frequently).
 
 1. When you are read to share it with other people, do `git flow feature publish what_i_am_doing` which will push it to github.
 
