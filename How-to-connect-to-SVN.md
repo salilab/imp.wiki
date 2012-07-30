@@ -12,7 +12,7 @@ We have a git repository that has a branch "develop" that is hooked up to the gi
 
 `git checkout develop`
 
-`git rebase svn`
+`git merge svn`
 
 `git push origin develop`
 
