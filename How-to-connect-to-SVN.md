@@ -15,3 +15,7 @@ We have a git repository that has a branch "develop" that is hooked up to the gi
 `git rebase svn`
 
 `git push origin develop`
+
+`git branch -D feature/myfeature`
+
+`git push origin :feature/myfeature`
