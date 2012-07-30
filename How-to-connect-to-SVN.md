@@ -19,3 +19,5 @@ We have a git repository that has a branch "develop" that is hooked up to the gi
 `git branch -D feature/myfeature`
 
 `git push origin :feature/myfeature`
+
+The point of going through this convoluted approach is to avoid having two copies of the commits floating around. The changes are kept in a feature branch until they can be cleanly sent to svn without risk of conflicts. And then, only once that happens do they get to develop. If they are merged into develop and then changes are needed to commit them to svn (due to a conflict, for example), one will end up with two versions of the commit in develop, which is kind of annoying.
