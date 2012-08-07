@@ -2,6 +2,8 @@ Using git gives us a bit more flexibility in our commit model than svn since it 
 
 Patches should be made in a feature branch (`git flow start feature my_change`) and the feature branch pushed to some shared location (such as the IMP git repository) with `git flow feature publish my_change` when it comes time to share the changes with others. This shared location doesn't have to be the salilab IMP repository, it could be a private repository.
 
+When creating a branch, modify the README file to describe your branch. This is displayed in github when viewing the branch and provides a convenient place to put any branch-specific notes.
+
 ### Single module patches
 
 For patches that only touch one module, the author should then contact one of the authors of the module (see the module doc page), giving them the address of the branch and a short description. The owner can then look over the branch and send any comments back to the author. One can either inspect the branch on [github](https://github.com/salilab/imp/branches), or, better yet, download the code with `git flow feature pull origin my_change` build it an experiment.
