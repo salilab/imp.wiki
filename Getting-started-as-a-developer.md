@@ -2,7 +2,7 @@ Create a github account and fork the salilab/imp repository.
 
 Now create a local clone of your git repository:
 
-1. `git clone ssh://git@github.com:username/imp.git` to clone the shared hierarchy locally
+1. `git clone ssh://git@github.com/username/imp.git` to clone the shared hierarchy locally
 
 1. `git checkout -b master remotes/origin/master` to create your own master branch (git flow wants this)
 
