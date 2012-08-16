@@ -1,18 +1,10 @@
-Create a github account and fork the salilab/imp repository.
+If you want to use your own github repository, fork the salilab repository and then replace `salilab` by your github username below.
 
-Now create a local clone of your git repository:
+Now create a local clone of the git repository:
 
-1. `git clone ssh://git@github.com/username/imp.git` to clone the shared hierarchy locally
+1. `git clone ssh://git@github.com/salila/imp.git` to clone the shared hierarchy locally
 
-1. `git checkout -b master remotes/origin/master` to create your own master branch (git flow wants this)
-
-Setup git flow by doing `git flow init` hit return a bunch of times.
-
-Setup standards checks and file exclusions
-
-1. `cp tools/git/hooks/pre-commit .git/hooks`
-
-1. `cp tools/git/info/exclude .git/info/`
+1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
 
 Now start using git. 
 
@@ -22,4 +14,4 @@ Now start using git.
 
 1. When you are read to share it with other people, do `git flow feature publish what_i_am_doing` which will push it to github.
 
-1. You can now share your changes with anyone by pointing them at https://github.com/username/imp/tree/feature/what_i_am_doing
+1. You can now share your changes with anyone by pointing them at https://github.com/salilab/imp/tree/feature/what_i_am_doing
