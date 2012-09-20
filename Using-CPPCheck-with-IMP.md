@@ -1,0 +1,1 @@
+`cppcheck --enable=all . -I../debug/build/include --template="{file}:{line}:{severity},{id},{message}"`
