@@ -2,7 +2,7 @@ If you want to use your own github repository, fork the salilab repository and t
 
 Now create a local clone of the git repository:
 
-1. `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally
+1. `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally (or on baton2, might also try `git clone https://<username>@github.com/salilab/imp`)
 
 1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
 
