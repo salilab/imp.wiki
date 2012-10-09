@@ -20,4 +20,4 @@ Now start using git.
 
 1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github.
 
-1. You can now share your changes with anyone by pointing them at https://github.com/salilab/imp/tree/feature/<feature_name>
+1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
