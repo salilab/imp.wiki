@@ -8,7 +8,11 @@ Now create a local clone of the git repository:
 
 Now start using git. 
 
-1. Make a feature branch for your work with `git flow feature start what_i_am_doing`.
+1. Switch to the 'develop' branch by `git checkout develop` 
+
+1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/\<feature_name\>'.
+
+1. Alternatively, switch to an existing feature with `git flow feature pull origin <feature_name>`. Use `git branch -r` or look up https://github.com/salilab/imp/branches/ to see a list of all branches, features are listed as 'feature/\<feature_name\>'.
 
 1. At the moment, all feature branches must contain a file called `README.md` in the main directory (next to the main IMP `README`. This is shown on the `github` page and should describe the purpose of the branch and the general idea of the changes you made. If you really want to avoid this (eg you are making a trivial change and pushing it to develop immediately), you can avoid this by committing with `-n`.
 
