@@ -9,3 +9,6 @@ Show which words change in the diff
 
 Clean out unknown files from repository
 `git clean -f -d -x`
+
+Use a nice interface when there are merge conflicts
+`git mergetool`
