@@ -8,7 +8,7 @@ Now create a local clone of the git repository:
 
 Now start using git. 
 
-1. Switch to the 'develop' branch by `git checkout develop` 
+1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use 'git checkout feature/\<feature_name\>'.
 
 1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/\<feature_name\>'.
 
