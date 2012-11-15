@@ -18,6 +18,6 @@ Now start using git.
 
 1. Do `git commit [files]` to commit your files. An editor will open up for your commit message. Your message should be a short, one line description, a blank line and then a longer description including why the changes were made. You can do this as many times as you want (and should do it frequently).
 
-1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push`.
+1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push origin feature/<feature_name>`.
 
 1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
