@@ -1,1 +1,1 @@
-### [[[Why is Swing telling me that a class is not defined ?]]]
+### [[Why is Swing telling me that a class is not defined ?]]
