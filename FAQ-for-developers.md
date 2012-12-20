@@ -1,2 +1,1 @@
-
-Choose one category:
+# Choose one category
