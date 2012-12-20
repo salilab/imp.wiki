@@ -1,6 +1,6 @@
 Choose one category
 
-### [[C++]]
+### [[C plus plus]]
 
 ### [[Python]]
 
