@@ -1,10 +1,10 @@
 Choose one category
 
-[[C++]]
+### [[C++]]
 
-[[Python]]
+### [[Python]]
 
 ### [[Swig]]
 
-[[Installation]]
+### [[Installation]]
 
