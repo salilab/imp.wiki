@@ -1,7 +1,7 @@
 > [Wiki](Home)
 Choose one category
 
-* [C plus plus]
+* [[C plus plus]]
 
 ### [[Python]]
 
