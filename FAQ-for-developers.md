@@ -6,5 +6,5 @@ Choose one category
 
 ### [[Swig]]
 
-### [[Installation]]
+### [[Scons]]
 
