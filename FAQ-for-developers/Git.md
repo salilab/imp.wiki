@@ -1,5 +1,7 @@
 # Git related questions
 
+[Wiki](Home) > [[FAQ for developers]]
+
 ## What are the key git commands to use?
 
 Add color to git on your local machine:
