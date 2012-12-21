@@ -1,4 +1,6 @@
-### [[What files do I have to edit to connect C++ to Python]]
+### What files do I have to edit to connect C++ to Python]]
+
+The `swig.i-in file` that you will find under `mymoduel/pyext`.
 
 ### Why is Swing telling me that a class is not defined?
 
