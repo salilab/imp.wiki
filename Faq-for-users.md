@@ -1,4 +1,4 @@
-# How do I make my IMP script run faster?
+## How do I make my IMP script run faster?
 * Replacing eg IMP::core::SphereDistancePairScore with a HarmonicLowerBound by a IMP::core::SoftSpherePairScore. This reduces the number of virtual function calls during evalution
 * Group similar restraints: eg replace a large number of IMP::core::PairRestraints by a single IMP::container::PairsRestraint. This also reduces the number of function calls.
 * If you are programming in C++, you can use IMP::container::create_restraint() to create a restraint from a container and a pair score. This removes a few more virtual function calls. If you are creating a restraint with only a single particle or pair, use IMP::core::create_restraint() instead.
