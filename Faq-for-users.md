@@ -13,13 +13,4 @@ We suggest that you either
 * call your initialization code more than once (to create two copies of the set of particles):
 `protein_0= create_protein("my_protein_name")`
 `protein_1= create_protein("my_protein_name")`
-* or write a simple function which creates a new particle and copies the needed attributes.
-
-`Particle* copy_particle(Particle *o, unsigned int new_index) {
-  Protein *p= new Protein(o->get_model());
-  XYZDecorator::create(p, XYZDecorator(o).get_coordinates());
-  MyDecorator d= MyDecorator::create(p);
-  d.set_my_attribute(MyDecorator(o).get_my_attribute());
-  d.set_my_index(new_index);
-}`
-* use the clone_molecular_hierarchy function
+* use the `IMP.atom.create_clone()` function to clone a molecular hierarchy.
