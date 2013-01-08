@@ -10,6 +10,18 @@ Restraints are not allowed to add/remove/change attributes during restraint eval
 
 One usage of it currently is for the collision detection hierarchies used with rigid bodies. This hierarchy is computed on demand (for example when trying to evaluate a distance pair score on a pair of rigid bodies). Any time the rigid body is changed (eg the internal coordinates of a member are changed), the hierarchy gets cleared out and must be recomputed the next time.
 
+## What is this XXXEXPORT stuff?
+In IMP we only export selected functions and classes from the dynamic linked libraries. While this is a bit silly, it is the way things work on windows, and we enforce it on other platforms to help keep windows working. As a result, each class/function that is used outside of the library needs to be marked with IMPMODULENAMEEXPORT. The rules for doing this are as follows:
+
+* Any class which has any methods which are implemented in a .cpp file must be declared as
+   `class IMPMODULENAMEEXPORT ClassName: public BaseClass{};`
+* Any function whose implementation is in a .cpp file must be declared as
+   `IMPMODULENAMEEXPORT ReturnType function_name(ArgumentType arg_name);`
+* Non-template functions defined entirely in a header must be declared inline and **NOT** have an `IMPMODULENAMEEXPORT`
+* Template functions or classes must **NOT** have `IMPMODULENAMEEXPORT` tags
+
+Note that the pickiest compiler about this is the Visual Studio compiler, so the fact that your code works with gcc does not guarantee it is correct.
+
 ## How do I use CPPCheck with IMP
 
 `cppcheck --enable=all . -I../debug/build/include --template="{file}:{line}:{severity},{id},{message}"`
