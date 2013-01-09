@@ -25,3 +25,9 @@ Note that the pickiest compiler about this is the Visual Studio compiler, so the
 ## How do I use CPPCheck with IMP
 
 `cppcheck --enable=all . -I../debug/build/include --template="{file}:{line}:{severity},{id},{message}"`
+
+## What does this mean? IMP.InternalException: Internal check failure: Particle BLAH missing required attributes for decorator MyDecorator
+
+You are trying to decorate a particle before setting it up as an instance of the decorator. Use MyDecorator.setup_particle(blah)
+and now you can decorate:
+MyDecorator(blah)
