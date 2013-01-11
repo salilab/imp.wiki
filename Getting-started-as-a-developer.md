@@ -1,14 +1,15 @@
-If you want to use your own github repository, fork the salilab repository and then replace `salilab` by your github username below.
+## Cloning the repository
+Create a local clone of the git repository:
 
-Now create a local clone of the git repository:
-
-1. `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally (or on baton2, might also try `git clone https://<username>@github.com/salilab/imp`)
+1. `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally (or on baton2, might also try `git clone https://<username>@github.com/salilab/imp`
 
 1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
 
-Now start using git. 
+## Starting using Git
 
 1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use `git checkout feature/\<feature_name\>`.
+
+1. When you want to update your copy of IMP, checkout develop `git checkout develop` and then fetch the latest changes with `git pull origin develop`.
 
 1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/\<feature_name\>'.
 
@@ -21,3 +22,7 @@ Now start using git.
 1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push origin feature/<feature_name>`.
 
 1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
+
+1. If you ever do something you regret to you copy of the repository, it is easy to undo. You can use `git reflog` to see a list of the recent states of the repository (eg before you made a commit, changed a branch, did a bad merge etc). Find the line from just before you made your mistake, (`27524ee HEAD@{1}: checkout: moving from svn to develop`) and then reset to that state: `git reset --hard 27524ee`.
+
+You might want to read [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
