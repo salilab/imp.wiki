@@ -25,4 +25,14 @@ Create a local clone of the git repository:
 
 1. If you ever do something you regret to you copy of the repository, it is easy to undo. You can use `git reflog` to see a list of the recent states of the repository (eg before you made a commit, changed a branch, did a bad merge etc). Find the line from just before you made your mistake, (`27524ee HEAD@{1}: checkout: moving from svn to develop`) and then reset to that state: `git reset --hard 27524ee`.
 
+## Sharing a long-lived branch
+
+One of the nice things about git is that it is easy and fast to create and used branches. If those branches are shared with another person, you need to observe a bit of discipline. 
+
+1. Update the branch by first updating your branches and then merging from develop: `git pull; git checkout feature/myfeature; git merge develop`
+
+1. In general use the full repository push and pull operations `git pull` and `git push`. This makes sure everything is nicely in sync and makes it harder to accidentally pull into the wrong branch (eg doing `git pull origin develop` is fine in develop, but probably not what you want in your feature branch). 
+
+1. Do not rebase your branch without discussing it with the other people using it. In fact, you are probably better of simply creating a new branch with the rebased changed and pushing that.
+
 You might want to read [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
