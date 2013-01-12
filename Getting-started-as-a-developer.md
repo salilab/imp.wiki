@@ -11,7 +11,7 @@ Create a local clone of the git repository:
 
 1. Commit changes frequently to your branch.
 
-1. When you want to update IMP do `git checkout develop; git pull; git checkout features/myfeature; git merge develop`
+1. When you want to update IMP do `git pull; git merge develop`
 
 1. And remember, always, commit changes frequently....
 
