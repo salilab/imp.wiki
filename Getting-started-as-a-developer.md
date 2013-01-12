@@ -5,7 +5,17 @@ Create a local clone of the git repository:
 
 1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
 
-## Starting using Git
+## If you are just using IMP and writing code for your own use
+
+1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git flow feature start myfeature`
+
+1. Commit changes frequently to your branch.
+
+1. When you want to update IMP do `git checkout develop; git pull; git checkout features/myfeature; git merge develop`
+
+1. And remember, always, commit changes frequently....
+
+## If you want to commit to IMP
 
 1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use `git checkout feature/\<feature_name\>`.
 
