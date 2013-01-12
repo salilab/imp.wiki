@@ -21,7 +21,7 @@ Create a local clone of the git repository:
 
 1. When you want to update your copy of IMP, checkout develop `git checkout develop` and then fetch the latest changes with `git pull origin develop`.
 
-1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/<feature_name>'.
+1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named `feature/<feature_name>`.
 
 1. Alternatively, switch to an existing feature with `git flow feature pull origin <feature_name>` or without git flow `git pull origin feature/<feature_name>`. Use `git branch -r` or look up https://github.com/salilab/imp/branches/ to see a list of all branches, features are listed as 'feature/\<feature_name\>'.
 
