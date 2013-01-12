@@ -7,7 +7,7 @@ Create a local clone of the git repository:
 
 ## If you are just using IMP and writing code for your own use
 
-1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git flow feature start work`
+1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git checkout -b work`
 
 1. Commit changes frequently to your branch.
 
