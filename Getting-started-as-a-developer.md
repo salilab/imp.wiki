@@ -7,7 +7,7 @@ Create a local clone of the git repository:
 
 ## If you are just using IMP and writing code for your own use
 
-1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git flow feature start myfeature`
+1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git flow feature start work`
 
 1. Commit changes frequently to your branch.
 
@@ -17,11 +17,11 @@ Create a local clone of the git repository:
 
 ## If you want to commit to IMP
 
-1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use `git checkout feature/\<feature_name\>`.
+1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use `git checkout feature/<feature_name>`.
 
 1. When you want to update your copy of IMP, checkout develop `git checkout develop` and then fetch the latest changes with `git pull origin develop`.
 
-1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/\<feature_name\>'.
+1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named 'feature/<feature_name>'.
 
 1. Alternatively, switch to an existing feature with `git flow feature pull origin <feature_name>` or without git flow `git pull origin feature/<feature_name>`. Use `git branch -r` or look up https://github.com/salilab/imp/branches/ to see a list of all branches, features are listed as 'feature/\<feature_name\>'.
 
@@ -39,7 +39,7 @@ Create a local clone of the git repository:
 
 One of the nice things about git is that it is easy and fast to create and used branches. If those branches are shared with another person, you need to observe a bit of discipline. 
 
-1. Update the branch by first updating your branches and then merging from develop: `git pull; git checkout feature/myfeature; git merge develop`
+1. Update the branch by first updating your branches and then merging from develop: `git pull; git checkout feature/<feature_name>; git merge develop`
 
 1. In general use the full repository push and pull operations `git pull` and `git push`. This makes sure everything is nicely in sync and makes it harder to accidentally pull into the wrong branch (eg doing `git pull origin develop` is fine in develop, but probably not what you want in your feature branch). 
 
