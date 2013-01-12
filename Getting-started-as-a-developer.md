@@ -31,7 +31,7 @@ Create a local clone of the git repository:
 
 1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push origin feature/<feature_name>`.
 
-1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
+1. You can now share your changes with anyone by pointing them at the appropriate branch from `https://github.com/salilab/imp/branches/`.
 
 1. If you ever do something you regret to you copy of the repository, it is easy to undo. You can use `git reflog` to see a list of the recent states of the repository (eg before you made a commit, changed a branch, did a bad merge etc). Find the line from just before you made your mistake, (`27524ee HEAD@{1}: checkout: moving from svn to develop`) and then reset to that state: `git reset --hard 27524ee`.
 
