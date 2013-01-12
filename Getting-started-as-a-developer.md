@@ -9,11 +9,13 @@ Create a local clone of the git repository:
 
 1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git checkout -b work`
 
-1. Commit changes frequently to your branch.
+1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>`
 
 1. When you want to update IMP do `git pull; git merge develop`
 
 1. And remember, always, commit changes frequently....
+
+1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`.
 
 ## If you want to commit to IMP
 
@@ -31,7 +33,7 @@ Create a local clone of the git repository:
 
 1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push origin feature/<feature_name>`.
 
-1. You can now share your changes with anyone by pointing them at the appropriate branch from `https://github.com/salilab/imp/branches/`.
+1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
 
 1. If you ever do something you regret to you copy of the repository, it is easy to undo. You can use `git reflog` to see a list of the recent states of the repository (eg before you made a commit, changed a branch, did a bad merge etc). Find the line from just before you made your mistake, (`27524ee HEAD@{1}: checkout: moving from svn to develop`) and then reset to that state: `git reset --hard 27524ee`.
 
