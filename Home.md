@@ -6,4 +6,4 @@ Welcome to the IMP wiki.
 * [[Getting started as a developer]]
 * [[Improving IMP docs]]
 
-[Old IMP wiki](http://salilab.org/imp/wiki/)
+[Old IMP wiki](http://salilab.org/imp/old-wiki/)
