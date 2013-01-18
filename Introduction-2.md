@@ -69,25 +69,27 @@ Decorators can also be used to create relationships between particles. For examp
 
 #### Representing biological molecules
 
-Biological modules are represented hierarchically in IMP using the IMP::atom::Hierarchy. A protein from a PDB would be a hierarchy with a root for the whole PDB file with a child per chain. Each chain particle has a child for each residue in the chain, and each residue has a child for each atom. Each particle has various types of associated data. For example and atom has data using the IMP::atom::Atom, IMP::core::XYZR, IMP::atom::Mass and IMP::atom::Hierarchy decorators.
+Biological modules are represented hierarchically in IMP using the IMP::atom::Hierarchy. These hierarchies follow the natural hierarchical nature of most biomolecules. A protein from a PDB would be a hierarchy with a root for the whole PDB file with a child per chain. Each chain particle has a child for each residue in the chain, and each residue has a child for each atom. Each particle has various types of associated data. For example and atom has data using the IMP::atom::Atom, IMP::core::XYZR, IMP::atom::Mass and IMP::atom::Hierarchy decorators.
 
 #### Containers
 
-You can manipulate and maintain collections of particles using IMP::Container. A collection can be anything from a list of particles gathered randomly, to all pairs of particles from some list that are closer than a certain distance from one another. An IMP::Container can store such a collection in an efficient manner. For example, to maintain a list of all close pairs of particles you can do
+You can manipulate and maintain collections of particles using IMP::Container. A collection can be anything from a list of particles gathered manually, to all pairs of particles from some list that are closer than a certain distance to one another. For example, to maintain a list of all close pairs of particles you can do
 ```
     # all particle pairs closer than 3A
     # it is always good to give things name, that is what the last argument does
     close_pairs= IMP.container.ClosePairContainer(all_my_particles, 3, "My close pairs")
 ```
+These containers can then be used to create scoring functions or analyze the data.s
+
 #### Constraints and Invariants
 
-Rigid bodies and lists of all close pairs depend on maintaining some property as the model changes. These properties are maintained by IMP::Constraint objects. Since the invariants may depend on things that are reasonably expensve to compute, these invariants are updated only when requested. This means that if you change the coordinates of some particles, the contents of the close pairs list might be incorrect until it is updated. This update can be triggered implicitly, for example when some scoring function needs it, or explicitly, when IMP::Model::update() is called.
+Many things such as rigid bodies and lists of all close pairs depend on maintaining some property as the model changes. These properties are maintained by IMP::Constraint objects. Since the invariants may depend on things that are reasonably expensive to compute, these invariants are updated only when requested. This means that if you change the coordinates of some particles, the contents of the close pairs list might be incorrect until it is updated. The required update can be triggered implicitly, for example when some scoring function needs it, or explicitly, when IMP::Model::update() is called.
 
-Behind the scenes, IMP maintains an IMP::DependencyGraph that tracks how information flows between the particles and the containers, based on the constraints. It is used to detect, for example, that a particular particle is part of a rigid body, and so if its coordinates are needed, the rigid body must be brought up to date and the appropriate constraint must be asked to update the member particle's coordinates. In order to be able to track this information, relevant objects (IMP::ModelObject) have methods IMP::ModelObject::get_inputs() and IMP::ModelObject::get_outputs() that return the things that are read and written respectively.
+Behind the scenes, IMP maintains an IMP::DependencyGraph that tracks how information flows between the particles and the containers, based on the constraints. It is used to detect, for example, that a particular particle is part of a rigid body, and so if its coordinates are needed for scoring, the rigid body must be brought up to date and the appropriate constraint must be asked to update the member particle's coordinates. In order to be able to track this information, relevant objects (IMP::ModelObject) have methods IMP::ModelObject::get_inputs() and IMP::ModelObject::get_outputs() that return the things that are read and written respectively.
 
 ### Scoring
 
-One then needs to be able to evaluate how well the current configuration of the model fits this data that one is using to model.
+One then needs to be able to evaluate how well the current configuration of the model fits this data that one is using to model. In addition to scores, when requested derivatives of the total score as a function of each parameter can be computed.
 
 #### Restraints
 
@@ -99,9 +101,11 @@ An IMP::Restraint computes a score on some set of particles. For example, a rest
                                                               close_pairs,
                                                               "excluded volume")
 ```
+To get the score of an individual restraint, you can use its IMP::Restraint::get_score() method.
+
 #### Scoring functions
 
-Scoring in IMP is done by creating an IMP::ScoringFunction. A scoring function consists of the sum of terms, each called a Restraint. You can create many different scoring functions for different purposeses and each restraint can be part of multiple scoring functions.
+Scoring in IMP is done by creating an IMP::ScoringFunction. A scoring function consists of the sum of terms, each called a Restraint. You can create many different scoring functions for different purposes and each restraint can be part of multiple scoring functions.
 ```
         my_scoring_function= IMP.core.RestraintsScoringFunction([my_excluded_volume_restraint],
                                                                 "score excluded volume")
@@ -135,7 +139,14 @@ Configurations of the model can be saved and visualized in a variety of ways. At
      IMP.rmf.add_restraint(my_rmf, my_excluded_volume_restraint)
      IMP.rmf.save_frame(my_rmf, 0)
 ```
-### Writing IMP scripts
+### Understanding what is going on
 
-basic script structure
-basic script structure (setup rep, setup scoring, sample, analyze)
+IMP provides two sorts of tools to help you understand what is going on when you write a script. Both logging and checks are disabled if you use a `fast` build, so make sure you have access to a non-`fast` build.
+
+#### Logging
+
+Many operations in IMP can print out log messages as they work, allowing one to see what is being done. The amount of logging can be controlled globally by using `IMP::base::set_log_level()` or for individual objects by calling, for example `model.set_log_level(IMP.base.VERBOSE)`.
+
+#### Runtime checks
+
+IMP implements lots of runtime checks to make sure both that it is used properly and that it is working correctly. These can be turned on and off globally using `IMP::base::set_checks_level()` or for individual objects.
