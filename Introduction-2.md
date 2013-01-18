@@ -21,7 +21,7 @@ The integrative structure determination is an iterative process consisting of fo
 
 IMP provides tools to implement the computational parts of the integrative modeling iterative process, steps 2-4. This computation can be driven from python scripts or C++ programs. The examples below will use python scripts.
 
-### Representation: IMP::Model
+## Representation: IMP::Model
 
 In IMP, the model is represented as a collection of data, called particles, each of which has associated attributes (eg an atom with associated coordinates, mass, radius etc). In IMP, the attributes can be numbers, strings, or lists of other particles, among other things. Each particle is identified by an index (IMP::ParticleIndex) and has an associated name, in order to make it easier to understand. Finally, attributes are identified by keys (eg IMP.StringKey for string attributes). The key identifies one type of data that may be contained in many particles.
 
@@ -43,7 +43,7 @@ Certain of the attributes can be marked as parameters of the model. These are at
 
 *You will see old example coding and scripts that uses IMP.Particle objects instead of IMP::ParticleIndex objects. To map between them you can use IMP::Model::get_particle() and IMP::Particle::get_index(). Using the indexes is preferred.*
 
-#### Decorators
+### Decorators
 
 Accessing all your data at such a low level can get tiresome, so we provide decorators to make it easier. Each type of decorator provides an interface to manipulate a particular type of data easier. For example, an IMP.atom.Residue decorator provides access to residue associated information (eg the index of the residue, or its type) in particles that have it.
 ```
@@ -65,11 +65,11 @@ Decorators provide a standard interface to add their data to a particle, decorat
 ```
 Decorators can also be used to create relationships between particles. For example, rigid bodies are implemented using the IMP::core::RigidBody decorator. Each rigid body has a collection of other particles that move along with it, the IMP::core::RigidMember particles.
 
-#### Representing biological molecules
+### Representing biological molecules
 
 Biological modules are represented hierarchically in IMP using the IMP::atom::Hierarchy. These hierarchies follow the natural hierarchical nature of most biomolecules. A protein from a PDB would be a hierarchy with a root for the whole PDB file with a child per chain. Each chain particle has a child for each residue in the chain, and each residue has a child for each atom. Each particle has various types of associated data. For example and atom has data using the IMP::atom::Atom, IMP::core::XYZR, IMP::atom::Mass and IMP::atom::Hierarchy decorators.
 
-#### Containers
+### Containers
 
 You can manipulate and maintain collections of particles using IMP::Container. A collection can be anything from a list of particles gathered manually, to all pairs of particles from some list that are closer than a certain distance to one another. For example, to maintain a list of all close pairs of particles you can do
 ```
@@ -79,17 +79,17 @@ You can manipulate and maintain collections of particles using IMP::Container. A
 ```
 These containers can then be used to create scoring functions or analyze the data.s
 
-#### Constraints and Invariants
+### Constraints and Invariants
 
 Many things such as rigid bodies and lists of all close pairs depend on maintaining some property as the model changes. These properties are maintained by IMP::Constraint objects. Since the invariants may depend on things that are reasonably expensive to compute, these invariants are updated only when requested. This means that if you change the coordinates of some particles, the contents of the close pairs list might be incorrect until it is updated. The required update can be triggered implicitly, for example when some scoring function needs it, or explicitly, when IMP::Model::update() is called.
 
 Behind the scenes, IMP maintains an IMP::DependencyGraph that tracks how information flows between the particles and the containers, based on the constraints. It is used to detect, for example, that a particular particle is part of a rigid body, and so if its coordinates are needed for scoring, the rigid body must be brought up to date and the appropriate constraint must be asked to update the member particle's coordinates. In order to be able to track this information, relevant objects (IMP::ModelObject) have methods IMP::ModelObject::get_inputs() and IMP::ModelObject::get_outputs() that return the things that are read and written respectively.
 
-### Scoring
+## Scoring
 
 One then needs to be able to evaluate how well the current configuration of the model fits this data that one is using to model. In addition to scores, when requested derivatives of the total score as a function of each parameter can be computed.
 
-#### Restraints
+### Restraints
 
 An IMP::Restraint computes a score on some set of particles. For example, a restraint be used to penalize configurations of the model that have collisions
 ```
@@ -101,7 +101,7 @@ An IMP::Restraint computes a score on some set of particles. For example, a rest
 ```
 To get the score of an individual restraint, you can use its IMP::Restraint::get_score() method.
 
-#### Scoring functions
+### Scoring functions
 
 Scoring in IMP is done by creating an IMP::ScoringFunction. A scoring function consists of the sum of terms, each called a Restraint. You can create many different scoring functions for different purposes and each restraint can be part of multiple scoring functions.
 ```
@@ -110,11 +110,11 @@ Scoring in IMP is done by creating an IMP::ScoringFunction. A scoring function c
 ```
 *You will see old example code that, instead of creating an IMP::ScoringFunction, adds the restraints to the model. This creates an implicit scoring function consisting of all the restraints so added. But it should not be done in new code.*
 
-### Sampling
+## Sampling
 
 It is now time to find configurations of the model that score well with regards to the scoring function you developed. IMP provides a number of tools for that.
 
-#### Optimizers
+### Optimizers
 
 An IMP::Optimizer takes the current configuration of the model and perturbs it, typically trying to make it better (but perhaps just into a different configuration following some rule, such as molecular dynamics). They using a scoring function you provide to guide the process.
 ```
@@ -124,11 +124,11 @@ An IMP::Optimizer takes the current configuration of the model and perturbs it, 
 ```
 *In old code, the scoring function may not be explicitly set on the optimizer. The optimizer then uses the implicit scoring function in the IMP::Model. This shouldn't be done in new code as it is a bit error prone and may become an error at some point.*
 
-#### Samplers
+### Samplers
 
 A IMP::Sampler produces a set of configurations of the model using some sampling scheme.
 
-### Storing and analysis
+## Storing and analysis
 
 Configurations of the model can be saved and visualized in a variety of ways. Atomic structures can be written as pdb files using IMP::atom::write_pdb(). More flexibly, coarse grained models, geometry and information about the scoring function can be written to RMF files.
 ```
@@ -137,14 +137,14 @@ Configurations of the model can be saved and visualized in a variety of ways. At
      IMP.rmf.add_restraint(my_rmf, my_excluded_volume_restraint)
      IMP.rmf.save_frame(my_rmf, 0)
 ```
-### Understanding what is going on
+## Understanding what is going on
 
 IMP provides two sorts of tools to help you understand what is going on when you write a script. Both logging and checks are disabled if you use a `fast` build, so make sure you have access to a non-`fast` build.
 
-#### Logging
+### Logging
 
 Many operations in IMP can print out log messages as they work, allowing one to see what is being done. The amount of logging can be controlled globally by using `IMP::base::set_log_level()` or for individual objects by calling, for example `model.set_log_level(IMP.base.VERBOSE)`.
 
-#### Runtime checks
+### Runtime checks
 
 IMP implements lots of runtime checks to make sure both that it is used properly and that it is working correctly. These can be turned on and off globally using `IMP::base::set_checks_level()` or for individual objects.
