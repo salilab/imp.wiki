@@ -41,7 +41,7 @@ At the most basic, to create a particles and manipulate attributes you can do
 Certain of the attributes can be marked as parameters of the model. These are attributes that you want to sample or optimize. To do so you can do
    model.set_is_optimized(float_key, particle_0)
 
-*You will see old example coding and scripts that uses IMP.Particle objects instead of IMP::ParticleIndex objects. To map between them you can use IMP::Model::get_particle() and IMP::Particle::get_index(). Using the indexes is preferred.*
+*A lot of IMP uses IMP.Particle objects instead of IMP::ParticleIndex objects to identify particles. The should be treated as roughly the same. To map from an index to a particle you use IMP::Model::get_particle() and to go the other way IMP::Particle::get_index(). Using the indexes is preferred. When doing it on lists, you can use IMP::get_indexes() and IMP::get_particles().*
 
 ### Decorators
 
