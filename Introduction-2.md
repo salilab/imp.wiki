@@ -28,7 +28,7 @@ IMP provides tools to implement the computational parts of the integrative model
 In IMP, the model is represented as a collection of data, called particles, each of which has associated attributes (eg an atom with associated coordinates, mass, radius etc). In IMP, the attributes can be numbers, strings, or lists of other particles, among other things. Each particle is identified by an index (IMP::ParticleIndex) and has an associated name, in order to make it easier to understand. Finally, attributes are identified by keys (eg IMP.StringKey for string attributes). The key identifies one type of data that may be contained in many particles.
 
 At the most basic, to create a particles and manipulate attributes you can do
-
+```
    import IMP
    model= IMP.Model()
    particle_0= m.add_particle("my first particle")
@@ -39,7 +39,7 @@ At the most basic, to create a particles and manipulate attributes you can do
    model.add_attribute(string_key, particle_1, "Hi, particle 1")
 
    print model.get_attribute(string_key, particle_0)
-
+```
 Certain of the attributes can be marked as parameters of the model. These are attributes that you want to sample or optimize. To do so you can do
    model.set_is_optimized(float_key, particle_0)
 
@@ -48,12 +48,12 @@ Certain of the attributes can be marked as parameters of the model. These are at
 #### Decorators
 
 Accessing all your data at such a low level can get tiresome, so we provide decorators to make it easier. Each type of decorator provides an interface to manipulate a particular type of data easier. For example, an IMP.atom.Residue decorator provides access to residue associated information (eg the index of the residue, or its type) in particles that have it.
-
+```
    residue= IMP.atom.Residue(model, my_residue)
    print residue.get_residue_type()
-
+```
 Decorators provide a standard interface to add their data to a particle, decorate a particle that already has the needed data or check if a particle is appropriate to have the decorator used with it.
-
+```
    # add coordinates to a particle
    decorated_particle = IMP.core.XYZ.setup_particle(model, my_particle, IMP.algebra.Vector3D(1,2,3))
    print decorated_particle.get_coordinates()
@@ -64,7 +64,7 @@ Decorators provide a standard interface to add their data to a particle, decorat
 
    # we can change the coordinates too
    another_decorated_particle.set_coordinates(IMP.algebra.Vector3D(5,4,3))
-
+```
 Decorators can also be used to create relationships between particles. For example, rigid bodies are implemented using the IMP::core::RigidBody decorator. Each rigid body has a collection of other particles that move along with it, the IMP::core::RigidMember particles.
 
 #### Representing biological molecules
@@ -74,11 +74,11 @@ Biological modules are represented hierarchically in IMP using the IMP::atom::Hi
 #### Containers
 
 You can manipulate and maintain collections of particles using IMP::Container. A collection can be anything from a list of particles gathered randomly, to all pairs of particles from some list that are closer than a certain distance from one another. An IMP::Container can store such a collection in an efficient manner. For example, to maintain a list of all close pairs of particles you can do
-
+```
     # all particle pairs closer than 3A
     # it is always good to give things name, that is what the last argument does
     close_pairs= IMP.container.ClosePairContainer(all_my_particles, 3, "My close pairs")
-
+```
 #### Constraints and Invariants
 
 Rigid bodies and lists of all close pairs depend on maintaining some property as the model changes. These properties are maintained by IMP::Constraint objects. Since the invariants may depend on things that are reasonably expensve to compute, these invariants are updated only when requested. This means that if you change the coordinates of some particles, the contents of the close pairs list might be incorrect until it is updated. This update can be triggered implicitly, for example when some scoring function needs it, or explicitly, when IMP::Model::update() is called.
@@ -92,20 +92,20 @@ One then needs to be able to evaluate how well the current configuration of the 
 #### Restraints
 
 An IMP::Restraint computes a score on some set of particles. For example, a restraint be used to penalize configurations of the model that have collisions
-
+```
    # penalize collisions with a spring constant of 10 kcal/mol A
    soft_sphere_pair_score= IMP.core.SoftSpherePairScore(10)
    my_excluded_volume_restraint= IMP.container.PairsRestraint(soft_sphere_pair_score,
                                                               close_pairs,
                                                               "excluded volume")
-
+```
 #### Scoring functions
 
 Scoring in IMP is done by creating an IMP::ScoringFunction. A scoring function consists of the sum of terms, each called a Restraint. You can create many different scoring functions for different purposeses and each restraint can be part of multiple scoring functions.
-
+```
         my_scoring_function= IMP.core.RestraintsScoringFunction([my_excluded_volume_restraint],
                                                                 "score excluded volume")
-
+```
 *You will see old example code that, instead of creating an IMP::ScoringFunction, adds the restraints to the model. This creates an implicit scoring function consisting of all the restraints so added. But it should not be done in new code.*
 
 ### Sampling
@@ -115,11 +115,11 @@ It is now time to find configurations of the model that score well with regards 
 #### Optimizers
 
 An IMP::Optimizer takes the current configuration of the model and perturbs it, typically trying to make it better (but perhaps just into a different configuration following some rule, such as molecular dynamics). They using a scoring function you provide to guide the process.
-
+```
    my_optimizer= IMP.core.ConjugateGradients(m)
    my_optimizer.set_scoring_function(my_scoring_function)
    my_optimizer.optimize(1000)
-
+```
 *In old code, the scoring function may not be explicitly set on the optimizer. The optimizer then uses the implicit scoring function in the IMP::Model. This shouldn't be done in new code as it is a bit error prone and may become an error at some point.*
 
 #### Samplers
@@ -129,12 +129,12 @@ A IMP::Sampler produces a set of configurations of the model using some sampling
 ### Storing and analysis
 
 Configurations of the model can be saved and visualized in a variety of ways. Atomic structures can be written as pdb files using IMP::atom::write_pdb(). More flexibly, coarse grained models, geometry and information about the scoring function can be written to RMF files.
-
+```
      my_rmf= RMF.create_rmf_file("my.rmf")
      IMP.rmf.add_hierarchy(my_rmf, my_hierarchy)
      IMP.rmf.add_restraint(my_rmf, my_excluded_volume_restraint)
      IMP.rmf.save_frame(my_rmf, 0)
-
+```
 ### Writing IMP scripts
 
 basic script structure
