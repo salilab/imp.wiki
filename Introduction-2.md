@@ -137,6 +137,26 @@ Configurations of the model can be saved and visualized in a variety of ways. At
      IMP.rmf.add_restraint(my_rmf, my_excluded_volume_restraint)
      IMP.rmf.save_frame(my_rmf, 0)
 ```
+
+## Modular structure of IMP
+Functionality in \imp is grouped into modules, each with its own
+namespace (in C++) or package (in Python). For %example, the functionality
+for IMP::core can be found like
+```
+IMP::core::XYZ(p)
+```
+in C++ and
+```
+IMP.core.XYZ(p)
+```
+in Python.
+
+A module contains classes,
+methods and data which are related and controlled by a set of authors. The names
+of the authors, the license for the module, its version and an overview of the
+module can be found on the module main page (eg IMP::example).
+See the "Namespaces" tab above for a complete list of modules in this version of \imp.
+
 ## Understanding what is going on
 
 IMP provides two sorts of tools to help you understand what is going on when you write a script. Both logging and checks are disabled if you use a `fast` build, so make sure you have access to a non-`fast` build.
