@@ -69,6 +69,12 @@ Decorators can also be used to create relationships between particles. For examp
 
 Biological modules are represented hierarchically in IMP using the IMP::atom::Hierarchy. These hierarchies follow the natural hierarchical nature of most biomolecules. A protein from a PDB would be a hierarchy with a root for the whole PDB file with a child per chain. Each chain particle has a child for each residue in the chain, and each residue has a child for each atom. Each particle has various types of associated data. For example and atom has data using the IMP::atom::Atom, IMP::core::XYZR, IMP::atom::Mass and IMP::atom::Hierarchy decorators.
 
+The structures represented do not have to be atomic and can be multi-resolution. That is can have coordinates at any level of the hierarchy. The invariants are that the leaves must have coordinates, radii and mass. Pieces of the hierarchy can be picked out using the IMP::atom::Selection using the standard sort of biological criteria:
+```
+    # Select residues 10 through 49.
+    my_residues= IMP.atom.Selection(my_pdb, residue_indexes=range(10,50)).get_particles()
+```
+
 ### Containers
 
 You can manipulate and maintain collections of particles using IMP::Container. A collection can be anything from a list of particles gathered manually, to all pairs of particles from some list that are closer than a certain distance to one another. For example, to maintain a list of all close pairs of particles you can do
@@ -168,3 +174,64 @@ Many operations in IMP can print out log messages as they work, allowing one to 
 ### Runtime checks
 
 IMP implements lots of runtime checks to make sure both that it is used properly and that it is working correctly. These can be turned on and off globally using `IMP::base::set_checks_level()` or for individual objects.
+
+## Conventions
+
+IMP tries to make things simpler to use by adhering to various naming and interface conventions.
+
+### Units
+Unless documented otherwise, the following units are used
+- angstrom for all distances
+- \f$ \frac{kcal}{mol  \unicode[serif]{xC5}}\f$ for forces/derivatives
+- \f$\frac{kcal}{mol}\f$ for energies
+- radians for angles. All angles are counterclockwise.
+- all charges are in units of the elementary charge
+- all times are in femtoseconds
+
+### Names
+
+- Names in `CamelCase` are class names, for %example IMP::RestraintSet
+- Lower case names with underscores (`_`) in them are functions or methods, for %example IMP::Model::update().
+- Collections of data of a certain class, eg `ClassName` are passed using type type `ClassNames`. This type is a `list` in python and a IMP::base::Vector<ClassName> or, more or less,  IMP::base::Vector<ClassName*> in C++.
+- These function names start with a verb, which indicates what the method does. Methods starting with
+   - `set_` change some stored value
+   - `get_` create or return a \c value object or which
+     return an existing \c object \c class object.
+   - `create_`  create a new IMP::base::Object class object
+   - `add_`, `remove_` or `clear_` manipulate the contents of a collection of data
+   - `show_` prints things in a human-readable format
+   - `load_` and `save_` or `read_` and `write` move data between files and memory
+   - `link_` creates an connection between something and an IMP::base::Object
+   - `update_` changes the internal state of an IMP::base::Object
+   - `do_` is a virtual method as part of a \external{http://en.wikipedia.org/wiki/Non-virtual_interface_pattern,non-virtual interface pattern}
+   - `handle_` takes action when an event occurs
+   - `validate_` checks the state of data and prints messages and throws exceptions if something is corrupted
+   - `setup_` and `teardown_` create or destroy some type of invariant (eg the constraints for a rigid body)
+   - `apply_` either applies a passed object to each piece of data in some collection or applies the object itself to a particular piece of passed data (yeah, it is a bit ambiguous).
+- names starting with `IMP_` are preprocessor symbols (C++ only)
+- names don't use abbreviations
+
+### Graphs
+
+Graphs in IMP are represented in C++ using the \external{http://www.boost.org/doc/libs/release/libs/graph, Boost Graph Library}. All graphs used in IMP are \external{http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/VertexAndEdgeListGraph.html, VertexAndEdgeListGraphs}, have vertex_name properties,
+are \external{http://www.boost.org/doc/libs/1_43_0/libs/graph/doc/BidirectionalGraph.html, BidirectionalGraphs} if they are directed.
+
+The Boost.Graph interface cannot be easily exported to Python so we instead provide a simple wrapper IMP::PythonDirectedGraph. There are methods to translate the graphs into various common python and other formats (eg graphviz).
+
+
+### Values and Objects (C++ only)
+
+As is conventional in C++, IMP classes are divided into broad, exclusive types
+- *Object classes*: They inherit from IMP::base::Object and are always passed by pointer. They are reference counted and so should only be stored using IMP::base::Pointer (in C++, in Python everything is reference counted). Never allocate these on the stack as very bad things can happen. Objects cannot be duplicated. Equality on objects is defined as identity (eg two different objects are different even if the data they contain is identical).
+
+- *Value classes* which are normal data types. They are passed by value (or `const&`), never by pointer. Equality is defined based on the data stored in the value. Most value types in IMP are always valid, but a few, mostly geometric types (IMP::algebra::Vector3D) are designed for fast, low-level use and are left in an uninitialized state by their default constructor
+
+- *RAII classes* control some particular resource. They grab control of a resource when created and then free it when they are destroyed. As a result, they cannot be copied. Non-IMP examples include things like files in python, which are automatically closed when the file object is deleted.
+
+All types in IMP, with a few documented exceptions, can be
+- compared to other objects of the same type
+- output to a C++ stream or printed in python
+- meaningfully put into python dictionaries or C++ hash maps
+
+## Where to go next
+Probably the best thing to do next is to read the nup84_rb.py example.
