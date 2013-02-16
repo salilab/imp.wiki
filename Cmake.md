@@ -1,6 +1,8 @@
 IMP now includes preliminary support for building using CMake. To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build like
+
 ``cmake ../imp -DCMAKE_BUILD_TYPE=Debug
 make -j 8``
+
 You can use `ninja` instead, if it is available. That is highly recommended when it is available.
 
 Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`). Key ones include:
