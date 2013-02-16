@@ -7,5 +7,6 @@ Welcome to the IMP wiki.
 * [[Improving IMP docs]]
 
 * The current draft for the next version of the introduction to IMP [[Introduction-2]]
+* Building IMP with [[CMake]] (preliminary)
 
 [Old IMP wiki](http://salilab.org/imp/old-wiki/)
