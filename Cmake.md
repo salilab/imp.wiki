@@ -1,5 +1,7 @@
+## Why use CMake
 IMP now includes preliminary support for building using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes.
 
+## Building IMP with CMake
 To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build like
 
 ``cmake ../imp -DCMAKE_BUILD_TYPE=Debug
@@ -19,4 +21,8 @@ An equivalent of the `scons build=fast` is
 - `IMP_MAX_CHECKS=NONE`
 - `IMP_MAX_LOG=SILENT`
 
+## Testing IMP
 Test are run using `ctest`.
+
+## Broken bits
+- installation doesn't work. Easy to fix.
