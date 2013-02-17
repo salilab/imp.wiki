@@ -23,6 +23,7 @@ To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd
 1. `ccmake ../imp`
 1. set `CMAKE_BUILD_TYPE` to `Debug`
 1. set `IMP_DISABLED_MODULES` to `em:isd`
+1. tell cmake to generate and configure
 1. `make -j 8``
 
 You can use `ninja` instead, if it is available. That is highly recommended when it is available.
