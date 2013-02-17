@@ -5,7 +5,6 @@ Welcome to the IMP wiki.
 * [[A proposed commit model for IMP]]
 * [[Getting started as a developer]]
 * [[Improving IMP docs]]
-
 * The current draft for the next version of the introduction to IMP [[Introduction-2]]
 * Building IMP with [[CMake]] (preliminary)
 
