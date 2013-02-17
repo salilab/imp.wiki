@@ -35,5 +35,7 @@ An equivalent of the `scons build=fast` is
 ## Testing IMP
 Test are run using `ctest`. A good start is to run `ctest --output-on-failure`.
 
+Note that things required by the tests are not built automatically, you have to build them first. We may change this, but we could never really get it right with `scons`.
+
 ## Broken bits
 - installation doesn't work. Easy to fix.
