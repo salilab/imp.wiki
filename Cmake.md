@@ -20,8 +20,10 @@ CMake does not support in source builds. They are a bad idea anyway.
 ## Building IMP with CMake
 To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build with IMP.em disabled like
 
-``cmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=em
-make -j 8``
+1. `ccmake ../imp`
+1. set `CMAKE_BUILD_TYPE` to `Debug`
+1. set `IMP_DISABLED_MODULES` to `em:isd`
+1. `make -j 8``
 
 You can use `ninja` instead, if it is available. That is highly recommended when it is available.
 
