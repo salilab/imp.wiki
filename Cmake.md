@@ -13,10 +13,12 @@ Build files created by CMake will automatically rerun CMake when any of the CMak
 
 These result is that build/test cycles are much faster than with SCons.
 
-## Building IMP with CMake
-To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build like
+CMake stores the settings for this particular build in a `CMakeCache.txt` file in the build directory. Settings can be set either by passing arguments to cmake (eg `cmake -DIMP_DISABLED_MODULES=isd:example`) or by running ccmake (`ccmake .`) and setting the value in there.  Ultimately, the `CMakeCache.txt` can be left around as an equivalent of the `scons` `config.py` file, but for now probably shouldn't be.
 
-``cmake ../imp -DCMAKE_BUILD_TYPE=Debug
+## Building IMP with CMake
+To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build with IMP.em disabled like
+
+``cmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=em
 make -j 8``
 
 You can use `ninja` instead, if it is available. That is highly recommended when it is available.
@@ -28,7 +30,7 @@ Various aspects of IMP build behavior can be controlled via various variables. T
 - `IMP_PER_CPP_COMPILATION`: A colon-separated list of modules to build one .cpp at a time.
 - `CMAKE_BUILD_TYPE`: one of `Debug` or `Release`
 
-An equivalent of the scons `fast` build is
+An equivalent of the scons `fast` build is to set
 - `CMAKE_BUILD_TYPE=Release`
 - `IMP_MAX_CHECKS=NONE`
 - `IMP_MAX_LOG=SILENT`
