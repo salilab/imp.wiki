@@ -17,6 +17,11 @@ CMake stores the settings for this particular build in a `CMakeCache.txt` file i
 
 CMake does not support in source builds. They are a bad idea anyway.
 
+Many compiler flags that were controlled by scons flags are things you should set directly with cmake. For example, for C++ 11, you should add
+- `-std=c++11` for `clang++` or `g++` > 4.7
+- `-std=gnu++0x` for `g++` `4.2` to `4.6`
+or `-fcolor-diagnostics` for `clang++`.
+
 ## Building IMP with CMake
 To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build with IMP.em disabled like
 
