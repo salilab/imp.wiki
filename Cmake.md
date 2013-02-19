@@ -59,4 +59,4 @@ Modules that need to do custom configuration work (see base), can put CMake code
 ## Broken (or not obvious!) bits
 - installation doesn't work. Easy to fix.
 - detection of Eigen doesn't work (pkgconfig).
-- seemingly no way to run tests for a single module/application, or to run benchmarks
+- seemingly no way to run tests for a single module/application, to run only non-expensive tests, or to run benchmarks
