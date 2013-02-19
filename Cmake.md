@@ -30,9 +30,9 @@ To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd
 1. set `CMAKE_BUILD_TYPE` to `Debug`
 1. set `IMP_DISABLED_MODULES` to `em:isd`
 1. tell cmake to generate and configure
-1. `make -j 8``
+1. `make -j 8`
 
-You can use `ninja` instead, if it is available. That is highly recommended when it is available.
+You can use `ninja` instead (`ninja-build` on Fedora), if it is available. That is highly recommended when it is available.
 
 Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`). Key ones include:
 - `IMP_DISABLED_MODULES`: A colon-separated list of disabled modules
