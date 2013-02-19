@@ -1,17 +1,17 @@
 ## Why use CMake
-IMP now includes preliminary support for building using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes. When used with `ninja` (`ninja-build` on Fedora) compilation starts almost instantly.
+IMP now includes preliminary support for building using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes. When used with `ninja` compilation starts almost instantly.
 
 ## Differences from SCons
 
-CMake is a system for generating makefiles or config files for other build systems (eg XCode projects, VisualStudio project files, Ninja build files). All of the (expensive) configuration work is done when you run cmake, after that, you run make (or whatever other build command you use), to build IMP and then `ctest` to run tests.
+CMake is a system for generating makefiles or config files for other build systems (e.g. XCode projects, VisualStudio project files, Ninja build files). All of the (expensive) configuration work is done when you run cmake, after that, you run make (or whatever other build command you use), to build IMP and then `ctest` to run tests.
 
 Build files created by CMake will automatically rerun CMake when any of the CMake config files changes. You need to manually rerun cmake when
-- your build environment changes (eg boost gets updated)
-- you add or remove sources files/tests
-- you change the set of enabled module
+- your build environment changes (e.g. boost gets updated)
+- you add or remove source files/tests
+- you change the set of enabled modules
 - your build configuration changes (e.g. from Debug to Release build)
 
-These result is that build/test cycles are much faster than with SCons.
+The result is that build/test cycles are much faster than with SCons.
 
 CMake stores the settings for this particular build in a `CMakeCache.txt` file in the build directory. Settings can be set either by passing arguments to cmake (eg `cmake -DIMP_DISABLED_MODULES=isd:example`) or by running ccmake (`ccmake .`) and setting the value in there.  Ultimately, the `CMakeCache.txt` can be left around as an equivalent of the `scons` `config.py` file, but for now probably shouldn't be.
 
@@ -24,7 +24,7 @@ Many compiler flags that were controlled by scons flags are things you should se
 or `-fcolor-diagnostics` for `clang++`.
 
 ## Building IMP with CMake
-To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd, you can make a debug build with IMP.em disabled like
+To use cmake, starting with a source dir `imp` and a build dir `debug`, you can make a debug build with IMP.em and IMP.isd disabled by doing, in the `debug` directory
 
 1. `ccmake ../imp`
 1. set `CMAKE_BUILD_TYPE` to `Debug`
@@ -32,14 +32,14 @@ To use cmake, starting with a source dir `imp` and a build dir `debug`, your cwd
 1. tell cmake to generate and configure
 1. `make -j 8`
 
-You can use `ninja` instead (`ninja-build` on Fedora), if it is available. That is highly recommended when it is available.
+You can use `ninja` instead, if it is available. That is highly recommended when it is available.
 
 Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`). Key ones include:
-- `IMP_DISABLED_MODULES`: A colon-separated list of disabled modules
+- `IMP_DISABLED_MODULES`: A colon-separated list of disabled modules.
 - `IMP_MAX_CHECKS`: One of `NONE`, `USAGE`, `INTERNAL` to control what check levels will be supported.
 - `IMP_MAX_LOG`: One of `SILENT`, `PROGRESS`, `TERSE`, `VERBOSE` to control what log levels are supported.
 - `IMP_PER_CPP_COMPILATION`: A colon-separated list of modules to build one .cpp at a time.
-- `CMAKE_BUILD_TYPE`: one of `Debug` or `Release`
+- `CMAKE_BUILD_TYPE`: one of `Debug` or `Release`.
 
 An equivalent of the scons `fast` build is to set
 - `CMAKE_BUILD_TYPE=Release`
@@ -49,12 +49,14 @@ An equivalent of the scons `fast` build is to set
 ## Testing IMP
 Test are run using `ctest`. A good start is to run `ctest --output-on-failure`.
 
-Note that things required by the tests are not built automatically, you have to build them first. We may change this, but we could never really get it right with `scons`.
+Note that things required by the tests are not built automatically; you have to build them first. We may change this, but we could never really get it right with `scons`.
 
 ## CMake usage in IMP
 CMake is configured in IMP using a `CMakeLists.txt` file in each application and module bin, src, test and example directory. These `CMakeLists.txt` are auto generated via `build/tools/setup_cmake.py` which is run automatically every time `cmake` is run. These files are stored in the repository so adding or removing files causes changes that get picked up by cmake when others check out your changes.
 
 Modules that need to do custom configuration work (see base), can put CMake code in a `Setup.cmake` file in their module directory.
 
-## Broken bits
+## Broken (or not obvious!) bits
 - installation doesn't work. Easy to fix.
+- detection of Eigen doesn't work (pkgconfig).
+- seemingly no way to run tests for a single module/application, or to run benchmarks
