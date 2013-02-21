@@ -59,5 +59,4 @@ CMake is configured in IMP using a `CMakeLists.txt` file in each application and
 Modules that need to do custom configuration work (see base), can put CMake code in a `Setup.cmake` file in their module directory.
 
 ## Broken (or not obvious!) bits
-- installation doesn't work. Easy to fix.
-- seemingly no way run application tests, or to run benchmarks
+- seemingly no way run benchmarks
