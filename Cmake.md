@@ -31,13 +31,13 @@ There are two different ways to configure with `cmake`, one is to run `cmake` in
 1. `make -j 8`
 
 ### Configuring using ccmake
-You can run `ccmake` after running `cmake` as above if you want, too.
-
 1. run `ccmake ../imp`
 1. set `CMAKE_BUILD_TYPE` to `Debug`
 1. set `IMP_DISABLED_MODULES` to `em:isd`
 1. tell cmake to generate (hit `g`) and configure (hit `c`)
 1. `make -j 8`
+
+You can run `ccmake` after running `cmake` as above if you want, too. Running it never hurts.
 
 ### Further configuration options
 
