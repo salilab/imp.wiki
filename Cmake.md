@@ -24,17 +24,26 @@ Many compiler flags that were controlled by scons flags are things you should se
 or `-fcolor-diagnostics` for `clang++`.
 
 ## Building IMP with CMake
-To use cmake, starting with a source dir `imp` and a build dir `debug`, you can make a debug build with IMP.em and IMP.isd disabled by doing, in the `debug` directory
+There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
-1. `ccmake ../imp`
-1. set `CMAKE_BUILD_TYPE` to `Debug`
-1. set `IMP_DISABLED_MODULES` to `em:isd`
-1. tell cmake to generate and configure
+### Configuring with cmake
+1. `ccmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
 1. `make -j 8`
 
-You can use `ninja` instead, if it is available. That is highly recommended when it is available.
+### Configuring using ccmake
+You can run `ccmake` after running `cmake` as above if you want, too.
 
-Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`). Key ones include:
+1. run `ccmake ../imp`
+1. set `CMAKE_BUILD_TYPE` to `Debug`
+1. set `IMP_DISABLED_MODULES` to `em:isd`
+1. tell cmake to generate (hit `g`) and configure (hit `c`)
+1. `make -j 8`
+
+### Further configuration options
+
+You can use `ninja` instead, if it is available by passing `-G Ninja` to the `(c)cmake` call. That is highly recommended when it is available.
+
+Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`) or by passing them with `-D` in a call to `cmake`. Key ones include:
 - `IMP_DISABLED_MODULES`: A colon-separated list of disabled modules.
 - `IMP_MAX_CHECKS`: One of `NONE`, `USAGE`, `INTERNAL` to control what check levels will be supported.
 - `IMP_MAX_LOG`: One of `SILENT`, `PROGRESS`, `TERSE`, `VERBOSE` to control what log levels are supported.
