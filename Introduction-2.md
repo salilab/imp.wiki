@@ -234,4 +234,4 @@ All types in IMP, with a few documented exceptions, can be
 - meaningfully put into python dictionaries or C++ hash maps
 
 ## Where to go next
-Probably the best thing to do next is to read the nup84_rb.py example.
+Probably the best thing to do next is to read the nup84.py example.
