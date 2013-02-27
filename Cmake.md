@@ -23,6 +23,8 @@ Many compiler flags that were controlled by scons flags are things you should se
 
 or `-fcolor-diagnostics` for `clang++`.
 
+Also, instead of `imppy.sh` the file to set up the environment for running from the build directory is called `setup_environment.sh`.
+
 ## Building IMP with CMake
 There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
