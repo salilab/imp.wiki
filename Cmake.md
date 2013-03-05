@@ -29,7 +29,7 @@ Also, instead of `imppy.sh` the file to set up the environment for running from 
 There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
 ### Configuring with cmake
-1. `ccmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
+1. `cmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
 1. `make -j 8`
 
 ### Configuring using ccmake
