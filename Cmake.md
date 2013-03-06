@@ -62,9 +62,9 @@ Test are run using `ctest`. A good start is to run `ctest --output-on-failure`.
 
 Note that things required by the tests are not built automatically; you have to build them first. We may change this, but we could never really get it right with `scons`.
 
-Tests are labeled with the module name and are named after the file that is run, so to run just the expensive tests in the `atom` module, use `ctest -L "^atom$" -R expensive`.
+Tests are labeled with the module name and are named after the file that is run, so to run just the expensive tests in the `atom` module, use `ctest -L "^IMP.atom$" -R expensive`.
 
-Benchmarks are tests with an extra label `benchmark`.
+Benchmarks are tests with an extra label `benchmark`; examples are tests with an extra label `example`.
 
 ## CMake usage in IMP
 CMake is configured in IMP using a `CMakeLists.txt` file in each application and module bin, src, test and example directory. These `CMakeLists.txt` are auto generated via `build/tools/setup_cmake.py` which is run automatically every time `cmake` is run. These files are stored in the repository so adding or removing files causes changes that get picked up by cmake when others check out your changes.
