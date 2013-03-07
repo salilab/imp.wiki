@@ -1,7 +1,7 @@
 ## Cloning the repository
 Create a local clone of the git repository:
 
-1. `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally or when behind a firewall, (eg on baton2), you might also try `git clone https://<username>@github.com/salilab/imp`
+1.  If behind a firewall, (eg on baton2), use `git clone https://<username>@github.com/salilab/imp` to clone the shared hierarchy locally. If not behind a firewall, you can also use `git clone ssh://git@github.com/salilab/imp.git`.
 
 1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
 
