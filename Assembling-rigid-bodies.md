@@ -1,7 +1,7 @@
 IMP currently doesn't have a good canned procedure for assembling rigid bodies in the presence of various restraints but in the absence of an EM map or other data that provides a reference frame. Various procedures have been tried with some success. A canned solution may take ideas from various of them. Monte-Carlo based approaches seem to be the best bet, perhaps combined with Brownian dynamics for the fine grained refinement.
 
 ## Randomizing initial positions of each particle
-Sometimes, particles need to be assigned to different compartments within the bounding box (eg, EM fragments), and it's trivial to just place all the particles to, for example, the corresponding compartments' centroids. This places many particles on top of each other, and significantly slows down the EV calculation. To solve the problem, one can randomize positions within the compartments, which speeds up the process. 
+Sometimes, particles need to be assigned to different compartments within the bounding box (eg, EM fragments), and it's trivial to just place all the particles to, for example, the corresponding compartments' centroids. This places many particles on top of each other, and significantly slows down the excluded volume calculation. To solve the problem, one can randomize positions within the compartments, which speeds up the process. 
  
 ## Coarse assembly with trivial bounding volumes
 Simplifying the rigid bodies to one or a small number of balls each and then optimizing those can provide reasonable initial conformations for finer assembly steps. To do this, one can use the ball defined by the IMP::core::RigidBody particle itself.
