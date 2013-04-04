@@ -61,10 +61,9 @@ And it is managed by a single github account, so people might actually use it.
 
 ## How is the git repository synced with the SVN one?
 
-Synchronization is done using the git-svn tool. Getting it to work reliably is a bit tricky, so we have adopted one strategy that seems to work. The strategy is
- * we have exactly one clone of the git repository that is used with git-svn. This is, unfortunately, located on drussel's machines due to difficulties with finding a shared space.
- * no patches can be put into `develop` except from the `svn` branch.
- * when it is time to commit a feature branch, the following commands are done
+Synchronization is done using the git-svn tool. Getting it to work reliably is a bit tricky, so we have adopted one strategy that seems to work. Unfortunately, this seems have to be run from exactly one clone of the git repository due to metadata that `git-svn` saves. This clone is, unfortunately, located on drussel's machines due to difficulties with finding a shared space. To keep the process clean no patches can be put into `develop` except from the `svn` branch. Any changes put directly into `develop` will be dropped.
+
+When it is time to commit a feature branch, the following commands are done
    1. `git checkout feature/featurename`
    1. `git rebase svn`
    1. `git checkout svn`
@@ -73,7 +72,8 @@ Synchronization is done using the git-svn tool. Getting it to work reliably is a
    1. `git checkout develop`
    1. `git reset svn --hard`
    1. `git push origin develop -f`
- * To simply pull changes from `svn` to `git` do
+
+To simply pull changes from `svn` to `git` do
    1. `git svn rebase`
    1. `git checkout develop`
    1. `git reset svn --hard`
