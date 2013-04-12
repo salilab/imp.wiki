@@ -3,7 +3,7 @@ Create a local clone of the git repository:
 
 1.  If behind a firewall, (eg on baton2), use `git clone https://<username>@github.com/salilab/imp` to clone the shared hierarchy locally. If not behind a firewall, you can also use `git clone ssh://git@github.com/salilab/imp.git`.
 
-1. run `tools/git/developer_scripts/init_git` to configure format checks and `git flow`
+1. run `./setup_git.sh` to configure format checks and `git flow`
 
 ## If you are just using IMP and writing code for your own use
 
