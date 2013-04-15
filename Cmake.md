@@ -68,7 +68,7 @@ Build files created by CMake will automatically rerun CMake when any of the CMak
 
 The result is that build/test cycles are much faster than with SCons.
 
-CMake stores the settings for this particular build in a `CMakeCache.txt` file in the build directory. Settings can be set either by passing arguments to cmake (eg `cmake -DIMP_DISABLED_MODULES=isd:example`) or by running ccmake (`ccmake .`) and setting the value in there.  Ultimately, the `CMakeCache.txt` can be left around as an equivalent of the `scons` `config.py` file, but for now probably shouldn't be.
+CMake stores the settings for this particular build in a `CMakeCache.txt` file in the build directory. Settings can be set either by passing arguments to cmake (eg `cmake -DIMP_DISABLED_MODULES=isd:example`) or by running ccmake (`ccmake .`) and setting the value in there.  Ultimately, the `CMakeCache.txt` can be left around as an equivalent of the `scons` `config.py` file.
 
 CMake does not support in source builds. They are a bad idea anyway.
 
