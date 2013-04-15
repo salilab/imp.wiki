@@ -19,8 +19,7 @@ To make a debug build of IMP with the `cgal` and `membrane` modules disabled and
 
 ### Configuring using ccmake
 1. run `ccmake ../imp`
-1. set `CMAKE_BUILD_TYPE` to `Debug`
-1. set `IMP_DISABLED_MODULES` to `em:isd`
+1. set `CMAKE_BUILD_TYPE` to `Debug` (or `Release`)
 1. tell cmake to generate (hit `g`) and configure (hit `c`)
 1. `make -j 8`
 
