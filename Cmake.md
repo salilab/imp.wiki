@@ -30,9 +30,12 @@ There are two different ways to configure with `cmake`, one is to run `cmake` in
 
 ### Configuring with cmake
 To simply configure and build as simply as possible do
+
 1. `cmake ../imp`
 1. `make -j 8`
+
 To make a debug build of IMP with the `cgal` and `membrane` modules disabled and `core` compiled in per-cpp mode, and use Ninja as your build command do:
+
 1. `cmake ../imp -DCMAKE_BUILD_TYPE=Debug -G Ninja -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
 1. `ninja -j 8`
 
