@@ -7,7 +7,7 @@ See [Differences from SCons] below if you are moving from building IMP with scon
 There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
 ### Configuring with cmake
-To simply configure and build as simply as possible do
+To configure and build as simply as possible do
 
 1. `cmake ../imp`
 1. `make -j 8`
@@ -19,8 +19,9 @@ To make a debug build of IMP with the `cgal` and `membrane` modules disabled and
 
 ### Configuring using ccmake
 1. run `ccmake ../imp`
-1. set `CMAKE_BUILD_TYPE` to `Debug` (or `Release`)
-1. tell cmake to generate (hit `g`) and configure (hit `c`)
+You can then look through the various options available.
+1. If you want a debug build, set `CMAKE_BUILD_TYPE` to `Debug`
+1. tell cmake to configure (hit `c`) and generate (hit `g`) 
 1. `make -j 8`
 
 You can run `ccmake` after running `cmake` as above if you want, too. Running it never hurts.
