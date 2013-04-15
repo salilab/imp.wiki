@@ -29,8 +29,12 @@ Also, instead of `imppy.sh` the file to set up the environment for running from 
 There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
 ### Configuring with cmake
-1. `cmake ../imp -DCMAKE_BUILD_TYPE=Debug -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
+To simply configure and build as simply as possible do
+1. `cmake ../imp`
 1. `make -j 8`
+To make a debug build of IMP with the `cgal` and `membrane` modules disabled and `core` compiled in per-cpp mode, and use Ninja as your build command do:
+1. `cmake ../imp -DCMAKE_BUILD_TYPE=Debug -G Ninja -DIMP_DISABLED_MODULES=cgal:membrane -DIMP_PER_CPP_COMPILATION=core` 
+1. `ninja -j 8`
 
 ### Configuring using ccmake
 1. run `ccmake ../imp`
@@ -70,4 +74,3 @@ Benchmarks are tests with an extra label `benchmark`; examples are tests with an
 CMake is configured in IMP using a `CMakeLists.txt` file in each application and module bin, src, test and example directory. These `CMakeLists.txt` are auto generated via `build/tools/setup_cmake.py` which is run automatically every time `cmake` is run. These files are stored in the repository so adding or removing files causes changes that get picked up by cmake when others check out your changes.
 
 Modules that need to do custom configuration work (see base), can put CMake code in a `Setup.cmake` file in their module directory.
-
