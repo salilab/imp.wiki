@@ -5,17 +5,17 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.sh` to configure format checks and `git flow`
 
-## If you are just using IMP and writing code for your own use
+## If you are using IMP and writing code for your own use
 
-1. Create your own branch to make it easy to keep track of your changes vs the ones from others: `git checkout -b work`
+1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 
 1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>`
 
-1. When you want to update IMP do `git pull; git merge develop`
+1. When you want to update IMP do `git checkout master; git pull origin master; git rebase master`
 
 1. And remember, always, commit changes frequently....
 
-1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`.
+1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase` and `git commit --amend` are your friends.
 
 ## If you want to commit to IMP
 
