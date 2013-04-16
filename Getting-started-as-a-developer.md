@@ -19,32 +19,42 @@ Create a local clone of the git repository:
 
 ## If you want to commit to IMP
 
-1. Switch to the 'develop' branch by `git checkout develop`. To switch between branches also use `git checkout feature/<feature_name>`.
+There are a number of different patterns, depending on the type of changes you want to make.
 
-1. When you want to update your copy of IMP, checkout develop `git checkout develop` and then fetch the latest changes with `git pull origin develop`.
+### The can't be bothered model
+If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
 
-1. Make a feature branch for your work with `git flow feature start <feature_name>`. The feature will be stored as a git branch named `feature/<feature_name>`.
+`git diff HEAD > patch`
 
-1. Alternatively, switch to an existing feature with `git flow feature pull origin <feature_name>` or without git flow `git pull origin feature/<feature_name>`. Use `git branch -r` or look up https://github.com/salilab/imp/branches/ to see a list of all branches, features are listed as `feature/<feature_name>`.
+### Bug fixes to releases
+If you are making a bug fix that will go into develop as well as patch the last release, use a `git flow` hotfix branch. Then `git flow` will manage merging the patch into the appropriate branches. In addition, you will be able to share the patch by pushing the branch to the git repository.
 
-1. At the moment, all feature branches must contain a file called `README.md` in the main directory (next to the main IMP `README`. This is shown on the `github` page and should describe the purpose of the branch and the general idea of the changes you made. If you really want to avoid this (eg you are making a trivial change and pushing it to develop immediately), you can avoid this by committing with `-n`.
+### Small self contained changes to code you know well
+If you are making a small change that you can finish quickly and it is to code you know well (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
 
-1. Do `git commit [files]` to commit your files. An editor will open up for your commit message. Your message should be a short, one line description, a blank line and then a longer description including why the changes were made. You can do this as many times as you want (and should do it frequently).
+1. `git commit changed_files -m "title of commit
 
-1. When you are read to share it with other people, commit it, and then do `git flow feature publish <feature_name>` which will push it to github or without git flow `git push origin feature/<feature_name>`.
+Description of the commit and possible a reference to the related issue like #123
+"`
+1. `git push origin develop
 
-1. You can now share your changes with anyone by pointing them at the appropriate branch from https://github.com/salilab/imp/branches/.
+### Large changes that take a long time or you want to share with just some people
+If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `git flow` `feature` branch.
 
-1. If you ever do something you regret to you copy of the repository, it is easy to undo. You can use `git reflog` to see a list of the recent states of the repository (eg before you made a commit, changed a branch, did a bad merge etc). Find the line from just before you made your mistake, (`27524ee HEAD@{1}: checkout: moving from svn to develop`) and then reset to that state: `git reset --hard 27524ee`.
+Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use an imp-flow feature branch.
 
-## Sharing a long-lived branch
+1. `git flow feature start feature_name` to start a new feature branch
+1. Create a README.md describing the branch and do `git add README.md; git commit README.md -m "add README.md"`
+1. `git commit changed_files -m "short commit message"
+1. `git flow feature publish feature_name` to publish the branch to `github`
+1. `git flow feature track feature_name` initially get the feature branch
+1. `git flow feature pull origin` to get any changes
+1. `git push origin feature/feature_name` to push any new changes to the branch
+1. When you are done and want to merge into develop, use `git rebase -i HEAD~20` to clean up the commit history, and then `git flow feature finish feature_name` to merge into develop.
 
-One of the nice things about git is that it is easy and fast to create and used branches. If those branches are shared with another person, you need to observe a bit of discipline. 
+### Developing a new module
+If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
 
-1. Update the branch by first updating your branches and then merging from develop: `git pull; git checkout feature/<feature_name>; git merge develop`
-
-1. In general use the full repository push and pull operations `git pull` and `git push`. This makes sure everything is nicely in sync and makes it harder to accidentally pull into the wrong branch (eg doing `git pull origin develop` is fine in develop, but probably not what you want in your feature branch). 
-
-1. Do not rebase your branch without discussing it with the other people using it. In fact, you are probably better of simply creating a new branch with the rebased changed and pushing that.
+### Other comments
 
 You might want to read [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
