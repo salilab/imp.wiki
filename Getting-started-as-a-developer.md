@@ -60,10 +60,15 @@ If you are developing a new module or other large body of related code, create a
 ### A major overhaul of a module
 
 If you are doing a major rewrite of a module, or have made the module publish and then want to do further development in private, it may be best to
+
 1. create a new, empty module in a new repository, name modulename2
 1. When you are interested in changing a particular class or function, copy the file into the new module and update
-     1. the macros (replace `MODULENAME` with `MODULENAME2`)
-     1. the include paths (so that it includes the new module config and the appropriate of the new or old files for the other headers)
+     - the macros (replace `MODULENAME` with `MODULENAME2`)
+     - the include paths (so that it includes the new module config and the appropriate of the new or old files for the other headers)
+     - add namespace scopes when needed to refer to classes in the old module
+1. You then end up with a module with all the changed code. When you want to replace the old module you can merge on a file by file basis.
+
+The other approach is to clone the old module, but that creates lots of duplicate code that has to be maintained in parallel, something that is always to be avoided if possible.
 
 
 ### Other comments
