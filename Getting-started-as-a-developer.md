@@ -47,7 +47,7 @@ Doing this also allows you to share the change with other people to, before it i
 
 1. `git flow feature start feature_name` to start a new feature branch
 1. Create a README.md describing the branch and do `git add README.md; git commit README.md -m "add README.md"`
-1. `git commit changed_files -m "short commit message"
+1. `git commit changed_files -m "short commit message"`
 1. `git flow feature publish feature_name` to publish the branch to `github`
 1. `git flow feature track feature_name` initially get the feature branch
 1. `git flow feature pull origin` to get any changes
