@@ -32,10 +32,12 @@ If you are making a bug fix that will go into develop as well as patch the last 
 ### Small self contained changes to code you know well
 If you are making a small change that you can finish quickly and it is to code you know well (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
 
-1. ```git commit changed_files -m "title of commit
+1. ```
+git commit changed_files -m "title of commit
     
 Description of the commit and possible a reference to the related issue like #123
-"```
+"
+```
 1. `git push origin develop`
 
 ### Large changes that take a long time or you want to share with just some people
