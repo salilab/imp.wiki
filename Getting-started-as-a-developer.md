@@ -9,7 +9,7 @@ Create a local clone of the git repository:
 
 1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 
-1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>`
+1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 
 1. When you want to update IMP do `git checkout master; git pull origin master; git rebase master`
 
@@ -32,11 +32,11 @@ If you are making a bug fix that will go into develop as well as patch the last 
 ### Small self contained changes to code you know well
 If you are making a small change that you can finish quickly and it is to code you know well (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
 
-1. ```git commit changed_files -m "title of commit
+1. ```git commit changed_files -m "<title of commit>
     
-Description of the commit and possible a reference to the related issue like #123
-"````
-1. `git push origin develop
+<Description of the commit and possible a reference to the related issue like #123>
+"```
+1. `git push origin develop`
 
 ### Large changes that take a long time or you want to share with just some people
 If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `git flow` `feature` branch.
