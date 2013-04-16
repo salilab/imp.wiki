@@ -57,6 +57,15 @@ Doing this also allows you to share the change with other people to, before it i
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
 
+### A major overhaul of a module
+
+If you are doing a major rewrite of a module, or have made the module publish and then want to do further development in private, it may be best to
+1. create a new, empty module in a new repository, name modulename2
+1. When you are interested in changing a particular class or function, copy the file into the new module and update
+     1. the macros (replace `MODULENAME` with `MODULENAME2`)
+     1. the include paths (so that it includes the new module config and the appropriate of the new or old files for the other headers)
+
+
 ### Other comments
 
 You might want to read [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
