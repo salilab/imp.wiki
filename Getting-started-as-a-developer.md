@@ -3,7 +3,7 @@ Create a local clone of the git repository:
 
 1.  If behind a firewall, (eg on baton2), use `git clone https://<username>@github.com/salilab/imp` to clone the shared hierarchy locally. If not behind a firewall, you can also use `git clone ssh://git@github.com/salilab/imp.git`.
 
-1. run `./setup_git.sh` to configure format checks and `git flow`
+1. run `./setup_git.py` to configure format checks and `git flow`
 
 ## If you are using IMP and writing code for your own use
 
@@ -57,11 +57,14 @@ Doing this also allows you to share the change with other people to, before it i
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
 
+Use `setup_git.py --module` to setup git hooks for a module clone.
+
 ### A major overhaul of a module
 
 If you are doing a major rewrite of a module, or have made the module publish and then want to do further development in private, it may be best to
 
 1. create a new, empty module in a new repository, name modulename2
+1. run `path/to/imp/setup_git.py --module` to setup the repository (optional)
 1. When you are interested in changing a particular class or function, copy the file into the new module and update
      - the macros (replace `MODULENAME` with `MODULENAME2`)
      - the include paths (so that it includes the new module config and the appropriate of the new or old files for the other headers)
