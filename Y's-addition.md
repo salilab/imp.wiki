@@ -4,8 +4,7 @@ By default, you should be in the `develop` branch or in a feature branch. Never 
 
 Here we only describe most current changes. We don't speak about creating new modules, or major rewrites of these, which should be separate (fork to a new module, e.g. isd->isd2). Also, we don't mention `release`s or `hotfix`es, as these should always be discussed with Daniel and/or Ben first.
 
-
-`digraph {
+digraph {
 start [shape=diamond, label="Size of the change"];
 
 start -> mini [label="Minimal"];
@@ -66,5 +65,5 @@ finish_feature -> push;
 
 { rank=same; has_success; fail }
 
-}`
+}
 
