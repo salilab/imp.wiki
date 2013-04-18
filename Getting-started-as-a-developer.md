@@ -21,7 +21,7 @@ Create a local clone of the git repository:
 
 There are a number of different patterns, depending on the type of changes you want to make.
 
-[[imp-flow.svg]]
+[[imp-flow.png]]
 
 ### The can't be bothered model
 If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
