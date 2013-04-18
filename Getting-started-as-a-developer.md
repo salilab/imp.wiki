@@ -81,4 +81,5 @@ You might want to read
 * [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
 * a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/) 
 * the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
+* a [video introducing git](http://www.youtube.com/watch?v=7N6VBtkCHSQ)
 * [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
