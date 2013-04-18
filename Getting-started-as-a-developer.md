@@ -77,7 +77,8 @@ The other approach is to clone the old module, but that creates lots of duplicat
 ### Other comments
 
 You might want to read
-* [The Git tutorial](http://git-scm.com/book/en/Getting-Started)
+* [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
+* [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
 * a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/) 
 * the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
 * [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
