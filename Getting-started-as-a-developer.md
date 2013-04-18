@@ -21,6 +21,8 @@ Create a local clone of the git repository:
 
 There are a number of different patterns, depending on the type of changes you want to make.
 
+[[imp-flow.svg]]
+
 ### The can't be bothered model
 If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
 
@@ -35,7 +37,7 @@ If you are making a small change that you can finish quickly and it is to code y
 1. To make the change do
 ```
 git commit changed_files -m "title of commit
-    
+
 Description of the commit and possible a reference to the related issue like #123"
 ```
 1. `git push origin develop`
@@ -79,7 +81,7 @@ The other approach is to clone the old module, but that creates lots of duplicat
 You might want to read
 * [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
 * [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
-* a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/) 
+* a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
 * the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
 * a [video introducing git](http://www.youtube.com/watch?v=7N6VBtkCHSQ)
 * [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
