@@ -84,7 +84,7 @@ If you are developing a new module or other large body of related code, create a
 
 Use `path/to/imp/setup_git.py --module` to setup git hooks for a module clone.
 
-Note, it may well make sense for the module to be developed against the release (`master`) branch. If so, please clearly state that in the info section of the module `README.md`.
+Note, it may well make sense for the module to be developed against the release (`master`) branch, in some cases. If so, please clearly state that in the info section of the module `README.md`.
 
 ### A major overhaul of a module
 
