@@ -18,6 +18,16 @@ Create a local clone of the git repository:
 
 ## If you want to commit to IMP
 
+If you want to commit to IMP, you should probably familiarize yourself with `git`. One of its strong suites is that there are excellent references, and google will find you good answers to almost any question you have (most only [Stack Overflow](http://www.stackoverflow.com). Some good overviews that IMP users have liked can be found at:
+* [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
+* [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
+* a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
+* the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
+* a [video introducing git](http://www.youtube.com/watch?v=7N6VBtkCHSQ)
+* [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
+
+In addition, help for any git command can be found by doing `git help <command>`.
+
 ### Choosing an IMP branch
 
 The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
@@ -84,14 +94,3 @@ If you are doing a major rewrite of a module, or have made the module publish an
 1. You then end up with a module with all the changed code. When you want to replace the old module you can merge on a file by file basis.
 
 The other approach is to clone the old module, but that creates lots of duplicate code that has to be maintained in parallel, something that is always to be avoided if possible.
-
-
-### Other comments
-
-You might want to read
-* [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
-* [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
-* a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
-* the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
-* a [video introducing git](http://www.youtube.com/watch?v=7N6VBtkCHSQ)
-* [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
