@@ -25,7 +25,7 @@ Create a local clone of the git repository:
 * If you have a small change you want to make make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit). Use variants on `git diff HEAD > patch` to generate a patch.
 * Consult with Daniel or Ben if you ever want to contribute large blocks of code back to IMP.
 
-## If you want to commit to IMP
+## If you want to use the develop branch and to commit to IMP
 
 First, clone the IMP repository and checkout the develop branch (see above)
 
