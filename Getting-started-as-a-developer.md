@@ -9,11 +9,9 @@ Create a local clone of the git repository:
 
 ###  IMP develop vs. IMP master branch
 
-When developing new IMP functionalities, you can choose to work based on either the IMP develop branch or the IMP master (release) branch.
+The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, if you write your own code and contribute it back to IMP (see below) you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
 
-The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
-
-The master branch is the release version - it means  you will have a relatively stable but frozen version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
+The master branch is the release version - it means  you will have a relatively stable but frozen version of IMP, with minor bug updates from time to time, but will not get new features. If you add your own code, all your code changes will not be as easily shared with all other developers. Also, you will not enjoy the daily testing system (so your code might become incompatible or unstable with the next release of IMP, and require you to do considerable adjustments before contributing it back to IMP).
 
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
