@@ -87,6 +87,8 @@ If you are developing a new module or other large body of related code, create a
 
 Use `setup_git.py --module` to setup git hooks for a module clone.
 
+Note, it may well make sense for the module to be developed against the release (`master`) branch. If so, please clearly state that in the info section of the module `README.md`.
+
 ### A major overhaul of a module
 
 If you are doing a major rewrite of a module, or have made the module publish and then want to do further development in private, it may be best to
