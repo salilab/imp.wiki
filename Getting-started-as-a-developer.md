@@ -8,21 +8,21 @@ Create a local clone of the git repository:
 1. checkout either the master (release) or develop branch (see below): `git checkout master` or `git checkout release`
 
 ###  IMP develop vs. IMP master branch
+- `master`: The master branch is the latest IMP release. It is updated with bug fixes when needed and a new release is made every 6 months. Use this branch if you want a stable IMP version to use and are not frequently contributing code back to IMP.
 
-The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, if you write your own code and contribute it back to IMP (see below) you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
 
-The master branch is the release version - it means  you will have a relatively stable but frozen version of IMP, with minor bug updates from time to time, but will not get new features. If you add your own code, all your code changes will not be as easily shared with all other developers. Also, you will not enjoy the daily testing system (so your code might become incompatible or unstable with the next release of IMP, and require you to do considerable adjustments before contributing it back to IMP).
+- `develop`: The develop branch is where we work on developing the next release. As it is where people commit new features and functionality, it is more up to date than release, but also less stable (functionality can change and break). If you are using the develop branch, you should update relatively frequently as old versions are not supported.
 
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
-* Clone IMP and check out either the `master` or `develop` branchs (see above)
+* Clone IMP and check out the `master` branch
 * Create your own branch to make it easy to keep track of your changes vs the ones from others. For instance, to create a branch named 'work': `git checkout master; git checkout -b work`
+* You can put your code into the `scratch` module (or anywhere else, but the `scratch` module is an empty module created for this purpose).
 * Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 * When you want to update IMP do
     1. `git checkout master; git pull origin master` to update master (or develop, if you branched from develop)
     1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop, if you branched from develop)
-* And remember, always, commit changes frequently....
-* If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase`, `git reset...`, `git commit --amend` are your friends.
+* And remember, always, commit changes frequently.... git makes it easy to undo, but only if you commit things to git.
 * Consult with Daniel or Ben if you ever want to contribute your code back to IMP
 
 ## If you want to commit to IMP
