@@ -28,7 +28,9 @@ If you want to commit to IMP, you should probably familiarize yourself with `git
 
 In addition, help for any git command can be found by doing `git help <command>`.
 
-### Choosing an IMP branch
+###  IMP develop vs. IMP master branch
+
+When developing new IMP functionalities, you can choose to work based on either the IMP develop branch or the IMP master branch.
 
 The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
 
