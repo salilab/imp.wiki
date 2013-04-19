@@ -22,7 +22,7 @@ Create a local clone of the git repository:
 
 The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
 
-The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release). 
+The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
 
 
 ### An overview of choices for contributing to IMP
@@ -64,7 +64,7 @@ Doing this also allows you to share the change with other people to, before it i
 1. `git flow feature track feature_name` initially get the feature branch
 1. `git flow feature pull origin` to get any changes
 1. `git push origin feature/feature_name` to push any new changes to the branch
-1. When you are done and want to merge into develop, use `git rebase -i HEAD~20` to clean up the commit history, and then `git flow feature finish feature_name` to merge into develop.
+1. When you are done and want to merge into develop, use something lijke `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`), and then `git flow feature finish feature_name` to merge into develop.
 
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.

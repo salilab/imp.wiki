@@ -53,11 +53,10 @@ bdok [shape=diamond, label="Are Ben and/or Daniel OK with it?"];
 bdok -> develop [label="No"];
 bdok -> finish_feature [label="Yes"];
 
-finish_feature [shape=box, label="Merge feature branch back in develop\n git flow feature finish feature/myfeaturename"];
+finish_feature [shape=box, label="Merge feature branch back in develop\n Use git rebase -i HEAD~k to remove your README.md commit\n git flow feature finish feature/myfeaturename"];
 
 finish_feature -> push;
 
 { rank=same; has_success; fail }
 
 }
-
