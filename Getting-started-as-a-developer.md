@@ -7,17 +7,6 @@ Create a local clone of the git repository:
 
 1. decide whether you want to use the 'develop' or 'master' branch of IMP (see below)
 
-## If you want to use the master (release) branch of IMP and / or write code for your own use
-
-1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
-
-1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
-
-1. When you want to update IMP do `git checkout master; git fetch origin master`
-
-1. And remember, always, commit changes frequently....
-
-1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase` and `git commit --amend` are your friends.
 
 ## Should I work on the develop branch or master branch of IMP?
 
@@ -25,9 +14,27 @@ The develop branch is where we work on developing the next release. In 6 months,
 
 The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release). 
 
-## If you want to commit to IMP
 
-There are a number of different patterns, depending on the type of changes you want to make.
+## If you want to use the master (release) branch of IMP and write code for your own use
+
+1. Check out the master (release) branch of IMP: `git checkout master`
+
+1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout -b work`. 
+
+1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`. These are local commits (they are not saved to the shared github repository of IMP).
+
+1. When you want to update IMP do `git checkout master; git fetch origin master`
+
+1. And remember, always, commit changes frequently....
+
+1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase` and `git commit --amend` are your friends.
+
+
+## If you want to use the develop branch of IMP and commit to the IMP shared repository
+
+1. After cloning the IMP repository, checkout the develop branch of IMP: `git checkout develop`
+
+1. Then use git-flow to create new features, commit changes and check them back to the repository, as explained in the following diagram. There are a number of different patterns, depending on the type of changes you want to make.
 
 [[imp-flow.png]]
 
