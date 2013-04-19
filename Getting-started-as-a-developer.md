@@ -29,9 +29,7 @@ Create a local clone of the git repository:
 
 First, clone the IMP repository and checkout the develop branch (see above)
 
-Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
-
-If you want to commit to IMP, you should probably familiarize yourself with `git`. One of its strong suites is that there are excellent references, and google will find you good answers to almost any question you have (most only [Stack Overflow](http://www.stackoverflow.com). Some good overviews that IMP users have liked can be found at:
+You should probably familiarize yourself with `git`. One of its strong suites is that there are excellent references, and google will find you good answers to almost any question you have (most only [Stack Overflow](http://www.stackoverflow.com). Some good overviews that IMP users have liked can be found at:
 * [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
 * [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
 * a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
@@ -41,16 +39,15 @@ If you want to commit to IMP, you should probably familiarize yourself with `git
 
 In addition, help for any git command can be found by doing `git help <command>`.
 
+Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
+
 ### The can't be bothered model
 If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
 
 `git diff HEAD > patch`
 
-### Bug fixes to releases
-If you are making a bug fix that will go into develop as well as patch the last release, use one of the other mechanisms and then open an issue assigned to `drussel` or `benmwebb` asking that it be merged into `master`.
-
 ### Small self contained changes to code you know well
-If you are making a small change that you can finish quickly and it is to code you know well (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
+If you are making a small change that you can finish quickly and it is to code you own (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
 
 1. To make the change do
 ```
@@ -72,7 +69,7 @@ Doing this also allows you to share the change with other people to, before it i
 1. `git flow feature track feature_name` initially get the feature branch
 1. `git flow feature pull origin` to get any changes
 1. `git push origin feature/feature_name` to push any new changes to the branch
-1. When you are done and want to merge into develop, use something lijke `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`), and then `git flow feature finish feature_name` to merge into develop.
+1. When you are done and want to merge into develop, use something like `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`), and then `git flow feature finish feature_name` to merge into develop. And, if you shared it branch, do `git push origin :feature/<feature_name>` to remove the branch from the github repository.
 
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
@@ -94,3 +91,6 @@ If you are doing a major rewrite of a module, or have made the module publish an
 1. You then end up with a module with all the changed code. When you want to replace the old module you can merge on a file by file basis.
 
 The other approach is to clone the old module, but that creates lots of duplicate code that has to be maintained in parallel, something that is always to be avoided if possible.
+
+### Bug fixes to releases
+If you are making a bug fix that will go into develop as well as patch the last release, use one of the other mechanisms and then open an issue assigned to `drussel` or `benmwebb` asking that it be merged into `master`.
