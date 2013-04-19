@@ -42,7 +42,7 @@ If you choose to work through the master (release) branch, just work locally on 
 
 ### Developing based on the IMP develop branch
 
-First, Clone the IMP repository and checkout the develop branch (see above)
+First, clone the IMP repository and checkout the develop branch (see above)
 
 Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
 
