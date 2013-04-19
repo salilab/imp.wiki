@@ -5,16 +5,26 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
+1. checkout either the master (release) or develop branch (see below): `git checkout master` or `git checkout release`
+
+###  IMP develop vs. IMP master branch
+
+When developing new IMP functionalities, you can choose to work based on either the IMP develop branch or the IMP master (release) branch.
+
+The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
+
+The master branch is the release version - it means  you will have a relatively stable but frozen version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
 
 ## If you are using IMP and writing code for your own use (not committing to IMP)
 
-* Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
+* Create your own branch off of `master` or `develop` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 * Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 * When you want to update IMP do
-    1. `git checkout master; git pull origin master` to update master
-    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master
+    1. `git checkout master; git pull origin master` to update master (or develop)
+    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop)
 * And remember, always, commit changes frequently....
 * If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase`, `git reset...`, `git commit --amend` are your friends.
+* Consult with Daniel or Ben if you ever want to contribute this code back to IMP
 
 ## If you want to commit to IMP
 
@@ -28,19 +38,11 @@ If you want to commit to IMP, you should probably familiarize yourself with `git
 
 In addition, help for any git command can be found by doing `git help <command>`.
 
-###  IMP develop vs. IMP master branch
-
-When developing new IMP functionalities, you can choose to work based on either the IMP develop branch or the IMP master branch.
-
-The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
-
-The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
-
-### Contributing through the IMP master branch
+### Developing based on the IMP master branch
 
 If you choose to work through the master (release) branch, just work locally on your own branch (as described above) and consult Ben / Daniel before you want to contribute your code back to the joint repository.
 
-### Contributing through the IMP develop branch
+### Developing based on the IMP develop branch
 
 1. After cloning the IMP repository, checkout the develop branch of IMP: `git checkout develop`
 
