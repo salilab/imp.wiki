@@ -1,7 +1,7 @@
 ## Cloning the repository
 Create a local clone of the git repository:
 
-1.  If behind a firewall, (eg on baton2), use `git clone https://<username>@github.com/salilab/imp` to clone the shared hierarchy locally. If not behind a firewall, you can also use `git clone ssh://git@github.com/salilab/imp.git`.
+1.  Use `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally. This might not work if you're behind a firewall or on a private network - but many such setups allow web traffic, so you can try `git clone https://<username>@github.com/salilab/imp` instead.
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
