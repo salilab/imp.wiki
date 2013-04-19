@@ -5,17 +5,16 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
-1. checkout either the master (release) or develop branch (see below): `git checkout master` or `git checkout release`
+1. checkout either the master (release) or develop branch (see below): `git checkout master` or `git checkout develop`
 
 ###  IMP develop vs. IMP master branch
 - `master`: The master branch is the latest IMP release. It is updated with bug fixes when needed and a new release is made every 6 months. Use this branch if you want a stable IMP version to use and are not frequently contributing code back to IMP.
-
 
 - `develop`: The develop branch is where we work on developing the next release. As it is where people commit new features and functionality, it is more up to date than release, but also less stable (functionality can change and break). If you are using the develop branch, you should update relatively frequently as old versions are not supported.
 
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
-* Clone IMP and check out the `master` branch
+* Clone IMP.
 * Create your own branch to make it easy to keep track of your changes vs the ones from others. For instance, to create a branch named 'work': `git checkout master; git checkout -b work`
 * You can put your code into the `scratch` module (or anywhere else, but the `scratch` module is an empty module created for this purpose).
 * Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
@@ -85,7 +84,7 @@ Doing this also allows you to share the change with other people to, before it i
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
 
-Use `setup_git.py --module` to setup git hooks for a module clone.
+Use `path/to/imp/setup_git.py --module` to setup git hooks for a module clone.
 
 Note, it may well make sense for the module to be developed against the release (`master`) branch. If so, please clearly state that in the info section of the module `README.md`.
 
