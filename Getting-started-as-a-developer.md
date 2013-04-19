@@ -43,9 +43,9 @@ If you choose to work through the master (release) branch, just work locally on 
 
 ### Developing based on the IMP develop branch
 
-1. After cloning the IMP repository, checkout the develop branch of IMP: `git checkout develop`
+1. Clone the IMP repository and checkout the develop branch (see above)
 
-1. Then use git-flow to create new features, commit changes and check them back to the repository, as explained in the following diagram. There are a number of different patterns, depending on the type of changes you want to make.
+1.  As explained in the following diagram, use git-flow to create new features, commit changes and check them back to the repository,. There are a number of different patterns, depending on the type of changes you want to make.
 
 [[imp-flow.png]]
 
