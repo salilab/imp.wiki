@@ -5,13 +5,13 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
-## If you are using IMP and writing code for your own use
+## If you want to use the release version of IMP and write code for your own use
 
 1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 
 1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 
-1. When you want to update IMP do `git checkout master; git pull origin master; git rebase master`
+1. When you want to update IMP do `git checkout master; git fetch origin master`
 
 1. And remember, always, commit changes frequently....
 
