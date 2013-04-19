@@ -44,10 +44,7 @@ If you choose to work through the master (release) branch, just work locally on 
 
 1. Clone the IMP repository and checkout the develop branch (see above)
 
-1.  As explained in the following diagram, use git-flow to create new features, commit changes and check them back to the repository,. There are a number of different patterns, depending on the type of changes you want to make.
-
-[[imp-flow.png]]
-
+There are a number of different patterns, depending on the type of changes you want to make. See [Commit flow chart](Commmit-flow) for a flow chart of the various commit processes.
 ### The can't be bothered model
 If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
 
