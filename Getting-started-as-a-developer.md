@@ -34,8 +34,11 @@ The develop branch is where we work on developing the next release. In 6 months,
 
 The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
 
+### Contributing through the IMP master branch
 
-### An overview of choices for contributing to IMP develop branch
+If you choose to work through the master (release) branch, just work locally on your own branch (as described above) and consult Ben / Daniel before you want to contribute your code back to the joint repository.
+
+### Contributing through the IMP develop branch
 
 1. After cloning the IMP repository, checkout the develop branch of IMP: `git checkout develop`
 
