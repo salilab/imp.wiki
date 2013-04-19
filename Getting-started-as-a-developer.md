@@ -15,14 +15,15 @@ The master branch is the release version - it means  you will have a relatively 
 
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
-* Create your own branch off of `master` or `develop` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
+* Clone IMP and check out either the `master` or `develop` branchs (see above)
+* Create your own branch to make it easy to keep track of your changes vs the ones from others. For instance, to create a branch named 'work': `git checkout master; git checkout -b work`
 * Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 * When you want to update IMP do
-    1. `git checkout master; git pull origin master` to update master (or develop)
-    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop)
+    1. `git checkout master; git pull origin master` to update master (or develop, if you branched from develop)
+    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop, if you branched from develop)
 * And remember, always, commit changes frequently....
 * If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase`, `git reset...`, `git commit --amend` are your friends.
-* Consult with Daniel or Ben if you ever want to contribute this code back to IMP
+* Consult with Daniel or Ben if you ever want to contribute your code back to IMP
 
 ## If you want to commit to IMP
 
