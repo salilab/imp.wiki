@@ -5,7 +5,9 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
-## If you want to use the release version of IMP and write code for your own use
+1. decide whether you want to use the 'develop' or 'master' branch of IMP (see below)
+
+## If you want to use the master (release) branch of IMP and / or write code for your own use
 
 1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 
@@ -16,6 +18,12 @@ Create a local clone of the git repository:
 1. And remember, always, commit changes frequently....
 
 1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase` and `git commit --amend` are your friends.
+
+## Should I work on the develop branch or master branch of IMP?
+
+The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
+
+The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release). 
 
 ## If you want to commit to IMP
 
