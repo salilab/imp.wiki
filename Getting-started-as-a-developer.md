@@ -22,9 +22,14 @@ Create a local clone of the git repository:
     1. `git checkout master; git pull origin master` to update master (or develop, if you branched from develop)
     1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop, if you branched from develop)
 * And remember, always, commit changes frequently.... git makes it easy to undo, but only if you commit things to git.
-* Consult with Daniel or Ben if you ever want to contribute your code back to IMP
+* If you have a small change you want to make make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit). Use variants on `git diff HEAD > patch` to generate a patch.
+* Consult with Daniel or Ben if you ever want to contribute large blocks of code back to IMP.
 
 ## If you want to commit to IMP
+
+First, clone the IMP repository and checkout the develop branch (see above)
+
+Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
 
 If you want to commit to IMP, you should probably familiarize yourself with `git`. One of its strong suites is that there are excellent references, and google will find you good answers to almost any question you have (most only [Stack Overflow](http://www.stackoverflow.com). Some good overviews that IMP users have liked can be found at:
 * [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
@@ -35,16 +40,6 @@ If you want to commit to IMP, you should probably familiarize yourself with `git
 * [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
 
 In addition, help for any git command can be found by doing `git help <command>`.
-
-### Developing based on the IMP master branch
-
-If you choose to work through the master (release) branch, just work locally on your own branch (as described above) and consult Ben / Daniel before you want to contribute your code back to the joint repository.
-
-### Developing based on the IMP develop branch
-
-First, clone the IMP repository and checkout the develop branch (see above)
-
-Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
 
 ### The can't be bothered model
 If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
