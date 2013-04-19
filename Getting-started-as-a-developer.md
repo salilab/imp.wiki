@@ -5,17 +5,17 @@ Create a local clone of the git repository:
 
 1. run `./setup_git.py` to configure format checks and `git flow`
 
-## If you are using IMP and writing code for your own use
+## If you are using IMP and writing code for your own use (not committing to IMP)
 
-1. Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
+* Create your own branch off of `master` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
+* Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
+* When you want to update IMP do
+    1. `git checkout master; git pull origin master` to update master
+    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master
+* And remember, always, commit changes frequently....
+* If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase`, `git reset...`, `git commit --amend` are your friends.
 
-1. Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
-
-1. When you want to update IMP do `git checkout master; git pull origin master; git rebase master`
-
-1. And remember, always, commit changes frequently....
-
-1. If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase` and `git commit --amend` are your friends.
+- If you do have a small change you want to commit to IMP, the easiest course is to create a new issue containing a patch (created using `git diff`).
 
 ## If you want to commit to IMP
 
@@ -29,7 +29,7 @@ If you have a small change you want to make and can't be bothered dealing with `
 `git diff HEAD > patch`
 
 ### Bug fixes to releases
-If you are making a bug fix that will go into develop as well as patch the last release, use a `git flow` hotfix branch. Then `git flow` will manage merging the patch into the appropriate branches. In addition, you will be able to share the patch by pushing the branch to the git repository.
+If you are making a bug fix that will go into develop as well as patch the last release, use one of the other mechanisms and then open an issue assigned to `drussel` or `benmwebb` asking that it be merged into `master`.
 
 ### Small self contained changes to code you know well
 If you are making a small change that you can finish quickly and it is to code you know well (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
