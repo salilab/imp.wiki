@@ -15,7 +15,7 @@ The develop branch is where we work on developing the next release. In 6 months,
 
 The master branch is the release version - it means  you will have a relatively stable but frozen version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release).
 
-## If you are using IMP and writing code for your own use (not committing to IMP)
+## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
 * Create your own branch off of `master` or `develop` to make it easy to keep track of your changes vs the ones from others: `git checkout master; git checkout -b work`
 * Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
