@@ -1,9 +1,10 @@
 ## Cloning the repository
 Create a local clone of the git repository:
 
-1.  If behind a firewall, (eg on baton2), use `git clone https://<username>@github.com/salilab/imp` to clone the shared hierarchy locally. If not behind a firewall, you can also use `git clone ssh://git@github.com/salilab/imp.git`.
+1.  Use `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally. This might not work if you're behind a firewall or on a private network - but many such setups allow web traffic, so you can try `git clone https://<username>@github.com/salilab/imp` instead.
 
 1. run `./setup_git.py` to configure format checks and `git flow`
+
 
 ## If you are using IMP and writing code for your own use (not committing to IMP)
 
@@ -15,11 +16,20 @@ Create a local clone of the git repository:
 * And remember, always, commit changes frequently....
 * If you ever mess thing up, you can restore all the changed files by doing `git checkout .` or `git reset HEAD --hard`. And if you commit a mistake, `git reflog`, `git rebase`, `git reset...`, `git commit --amend` are your friends.
 
-- If you do have a small change you want to commit to IMP, the easiest course is to create a new issue containing a patch (created using `git diff`).
-
 ## If you want to commit to IMP
 
-There are a number of different patterns, depending on the type of changes you want to make.
+### Choosing an IMP branch
+
+The develop branch is where we work on developing the next release. In 6 months, this will be the next IMP. It is less stable (but should be much much more stable than it used to as the testing system improves more and more). It contains the newest IMP features and updates. Also, you enjoy the daily testing system, so you can be assured your code will be compatible with the next IMP release. It is recommended for advanced users.
+
+The master branch is the release version - it means  you will be frozen with a relatively stable version of IMP, with minor bug updates from time to time, but will not get new features. All your code changes will be kept for you, and will not be easily shared with all other developers. Also, you will not enjoy the daily testing system (so you won't know if your code is stable for the next release). 
+
+
+### An overview of choices for contributing to IMP
+
+1. After cloning the IMP repository, checkout the develop branch of IMP: `git checkout develop`
+
+1. Then use git-flow to create new features, commit changes and check them back to the repository, as explained in the following diagram. There are a number of different patterns, depending on the type of changes you want to make.
 
 [[imp-flow.png]]
 
