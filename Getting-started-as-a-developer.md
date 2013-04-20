@@ -15,12 +15,11 @@ Create a local clone of the git repository:
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
 * Clone IMP.
-* Create your own branch to make it easy to keep track of your changes vs the ones from others. For instance, to create a branch named 'work': `git checkout master; git checkout -b work`
 * You can put your code into the `scratch` module (or anywhere else, but the `scratch` module is an empty module created for this purpose).
-* Commit changes frequently to your branch: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
+* Commit changes frequently: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
 * When you want to update IMP do
-    1. `git checkout master; git pull origin master` to update master (or develop, if you branched from develop)
-    1. `git checkout <mybranch>; git rebase master` to update your branch to the current master (or develop, if you branched from develop)
+    1. `git fetch` to get any changes to IMP
+    1. `git rebase master origin/master` to update your checkout out copy
 * And remember, always, commit changes frequently.... git makes it easy to undo, but only if you commit things to git.
 * If you have a small change you want to make make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit). Use variants on `git diff HEAD > patch` to generate a patch.
 * Consult with Daniel or Ben if you ever want to contribute large blocks of code back to IMP.
