@@ -68,7 +68,12 @@ Doing this also allows you to share the change with other people to, before it i
 1. `git flow feature track feature_name` initially get the feature branch
 1. `git flow feature pull origin` to get any changes
 1. `git push origin feature/feature_name` to push any new changes to the branch
-1. When you are done and want to merge into develop, use something like `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`), and then `git flow feature finish feature_name` to merge into develop. And, if you shared it branch, do `git push origin :feature/<feature_name>` to remove the branch from the github repository.
+
+When you are done and want to merge into develop do
+1. `git rebase develop` to rebase the commits in the branch against the current develop branch
+1. `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`) and merge commits that aren't by themselves interesting. You may want to simply merge all commits into one, it the branch is not large.
+1. `git flow feature finish feature_name` to merge into develop
+1. `git push origin :feature/<feature_name>` to remove the branch from the github repository if you shared it
 
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
