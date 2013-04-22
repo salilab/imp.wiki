@@ -56,7 +56,7 @@ Description of the commit and possible a reference to the related issue like #12
 ```
 1. `git push origin develop`
 
-### Large changes that take a long time or you want to share with just some people
+### Large changes that take a long time or you want to share prior to committing to develop
 If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `git flow` `feature` branch.
 
 Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use an imp-flow feature branch.
