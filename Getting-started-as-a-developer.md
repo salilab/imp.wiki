@@ -73,7 +73,7 @@ When you are done and want to merge into develop do
 
 1. `git rebase develop` to rebase the commits in the branch against the current develop branch
 1. `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`) and merge commits that aren't by themselves interesting. You may want to simply merge all commits into one, it the branch is not large.
-1. `git flow feature finish feature_name` to merge into develop
+1. `git flow feature finish feature_name` to merge into develop. If this results in a last commit that is a merge commit (a message like "Merge..."), then you probably didn't rebase before merging. Use `git reflog` to find the hash of the repository before the merge, and `git reset --hard <hash>` to undo the merge, clean up your branch and try again.
 1. `git push origin :feature/<feature_name>` to remove the branch from the github repository if you shared it
 
 ### Developing a new module
