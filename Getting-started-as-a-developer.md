@@ -69,6 +69,8 @@ Doing this also allows you to share the change with other people to, before it i
 1. `git flow feature pull origin` to get any changes
 1. `git push origin feature/feature_name` to push any new changes to the branch
 
+If you want someone to inspect your changes, you can create a github pull request (see button on top of the github page). Doing this creates a nice environment for people to comment on the code.
+
 When you are done and want to merge into develop do
 
 1. `git rebase develop` to rebase the commits in the branch against the current develop branch
