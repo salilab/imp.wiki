@@ -70,6 +70,7 @@ Doing this also allows you to share the change with other people to, before it i
 1. `git push origin feature/feature_name` to push any new changes to the branch
 
 When you are done and want to merge into develop do
+
 1. `git rebase develop` to rebase the commits in the branch against the current develop branch
 1. `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`) and merge commits that aren't by themselves interesting. You may want to simply merge all commits into one, it the branch is not large.
 1. `git flow feature finish feature_name` to merge into develop
