@@ -11,3 +11,6 @@ Shrinking the radii of particles used for excluded volume computations and then 
 
 ## Tree based assembly
 Turning the assembly into a tree and then assembling by adding pieces one at a time followed by optimization, sometimes works nicely. One way of doing this would be to compute the MST of the graph formed by the components connected by weighted edges representing the number of restraints between each components (eg two components which have 2 restraints between them could have a weight for the edge of 1/2). Such an approach could be combined with Domino (use Domino to choose the final relative orientation between a parent and its children based on the conformations sampled in the above procedure).
+
+## Mixed rigid body/flexible internal coordinates MC moves
+One can define a flexible region in a given rigid body. This in Monte-Carlo sampling has the advantage that combines collective (i.e., rigid body) and individual (e.g.,BallMover) moves. 
