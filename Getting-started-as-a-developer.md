@@ -12,6 +12,8 @@ Create a local clone of the git repository:
 
 - `develop`: The develop branch is where we work on developing the next release. As it is where people commit new features and functionality, it is more up to date than release, but also less stable (functionality can change and break). If you are using the develop branch, you should update relatively frequently as old versions are not supported.
 
+To switch branches do `git checkout develop` or `git checkout master`.
+
 ## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
 
 * Clone IMP.
