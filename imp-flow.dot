@@ -1,62 +1,80 @@
 digraph {
-start [shape=diamond, label="Size of the change"];
+
+subgraph prep_feat{
+    node [style=filled, color=lightgray];
+    feature; feature_no; feature_yes;
+}
+
+subgraph def_feat{
+    node [style=filled, color=yellowgreen];
+    develop; update; mymodule; notmymodule; bdok; finish_feature;
+}
+
+subgraph publish_feat{
+    node [style=filled, color=lightblue];
+    push_f; delete_f; has_success_f; fail_f;
+}
+
+subgraph publish_mini{
+    node [style=filled, color=lightblue];
+    push_m; has_success_m; fail_m;
+}
 
 start -> mini [label="Minimal"];
 start -> feature [label="Larger and/or shared"];
-
-mini [shape=box, label="make changes\ngit commit change.cpp -m 'message'"];
-mini -> push;
-
-push [shape=box, label="Push changes to main repository\n git push origin develop"];
-
-push -> has_success;
-has_success [shape=diamond, label="push succeeded?"];
-has_success -> success [label="Yes"];
-has_success -> fail [label="No"];
-
-success [shape=box, label="Done."];
-
-fail [shape=box, label="Need to update develop\ngit pull origin develop"];
-fail -> has_success;
-
-
-feature [shape=diamond, label="Has a feature already\n been created remotely?"]
-
+mini -> push_m;
+push_m -> has_success_m;
+has_success_m [shape=ellipse, label="push succeeded?"];
+has_success_m -> success [label="Yes"];
+has_success_m -> fail_m [label="No"];
+fail_m -> push_m;
 feature -> feature_yes [label="Yes"];
 feature -> feature_no [label="No"];
-
-feature_no [shape=box, label="Create a new feature branch\n git flow feature start feature/myfeaturename\n create README.md file\n git add README.md\n git commit README.md -m 'add README.md'\n git flow publish feature/myfeaturename"];
-
-feature_yes [shape=box, label="Get the feature\n git flow feature track feature/myfeaturename"]
-
 feature_yes -> develop;
 feature_no -> develop;
-
-develop [shape=box, label="Develop your stuff, then commit locally\n git add mychange.py\n git add mychange2.cpp\n git commit -m 'some message'"];
 develop -> update;
 update -> develop;
-update [shape=box, label="Keep local and remote features in sync\n git flow feature pull origin\n git flow feature push origin feature/myfeatureneame"];
-
 update -> mymodule;
-
-mymodule [shape=diamond, label="Is this your module\n you're working on?"];
-
 mymodule -> finish_feature [label="Yes"];
 mymodule -> notmymodule [label="No"];
-
-notmymodule [shape=box, label="Send mail to imp-dev asking for\n comments on feature/myfeature"];
-
 notmymodule -> bdok;
-
-bdok [shape=diamond, label="Are Ben and/or Daniel OK with it?"];
-
 bdok -> develop [label="No"];
 bdok -> finish_feature [label="Yes"];
+finish_feature -> push_f;
+delete_f -> success;
+push_f -> has_success_f;
+has_success_f -> delete_f [label="Yes"];
+has_success_f -> fail_f [label="No"];
+fail_f -> push_f;
 
-finish_feature [shape=box, label="Merge feature branch back in develop\n Use git rebase -i HEAD~k to remove your README.md commit\n git flow feature finish feature/myfeaturename"];
+{ rank=same; develop; mini }
+{ rank=same; push_m; push_f }
+{ rank=same; has_success_m; has_success_f }
 
-finish_feature -> push;
 
-{ rank=same; has_success; fail }
+
+
+start [shape=ellipse, label="What's the size of the change?"];
+push_m [shape=box, label="Push changes to main repository\n git push origin develop\n"];
+mini [shape=box, label="Develop your stuff in the develop branch\n git add mychange.py\n git add mychange2.cpp\nCommit locally\ngit commit -m 'some message'", style=filled, color=yellowgreen];
+success [shape=box, label="Done."];
+fail_m [shape=box, label="Need to update local develop\ngit pull origin develop"];
+
+feature [shape=ellipse, label="Has a feature already\n been created remotely?"]
+feature_no [shape=box, label="Create a new feature branch\n git flow feature start myfeaturename\n create README.md file at repository root\n git add README.md\n git commit README.md -m 'add README.md'\n git flow feature publish myfeaturename"];
+feature_yes [shape=box, label="Get the feature\n git flow feature track myfeaturename"]
+
+develop [shape=box, label="Develop your stuff in the feature branch\n git add mychange.py\n git add mychange2.cpp\nCommit locally\ngit commit -m 'some message'"];
+update [shape=box, label="Keep local and remote features in sync\n git pull origin\n git push origin feature/myfeatureneame"];
+mymodule [shape=ellipse, label="Is this your module\n you're working on?"];
+notmymodule [shape=box, label="Send mail to imp-dev asking for\n comments on feature/myfeature"];
+bdok [shape=ellipse, label="Are Ben and/or Daniel\nOK with it?"];
+
+finish_feature [shape=box, label="Merge feature branch back in develop\n Use git rebase -i HEAD~k to remove your README.md commit\n git flow feature finish myfeaturename"];
+push_f [shape=box, label="Push changes to main repository\n git push origin develop\n"];
+delete_f [shape=box, label="Delete the remote feature branch\ngit push origin :feature/myfeaturename"];
+has_success_f [shape=ellipse, label="push succeeded?"];
+fail_f [shape=box, label="Need to update local develop\ngit checkout develop\ngit pull origin develop\nNeed to rebase feature on latest develop\ngit checkout feature/myfeaturename\ngit rebase develop"];
+
 
 }
