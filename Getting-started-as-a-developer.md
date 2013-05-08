@@ -18,12 +18,10 @@ To switch branches do `git checkout develop` or `git checkout master`.
 
 ## If you are using IMP and writing code for your own use
 
-* Clone IMP.
+* Clone IMP: `git clone ssh://git@github.com/salilab/imp.git`, `./setup_git.py`
 * You can put your code into the `scratch` module (or anywhere else, but the `scratch` module is an empty module created for this purpose).
 * Commit changes frequently: `git add <list_of_new_files>` and `git commit -a -m "<description of my recent changes>"`
-* When you want to update IMP do
-    1. `git fetch` to get any changes to IMP
-    1. `git rebase master origin/master` to update your checkout out copy
+* When you want to update IMP do `git imp update` to get any changes to IMP (and display anything new in the `ChangeLog.md`)
 * And remember, always, commit changes frequently.... git makes it easy to undo, but only if you commit things to git.
 * If you have a small change you want to make make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the patch attached as a [gist](https://gist.github.com/)). Use variants on `git diff HEAD > patch` to generate a patch.
 * Consult with Daniel or Ben if you ever want to contribute large blocks of code back to IMP.
