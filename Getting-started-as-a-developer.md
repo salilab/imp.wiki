@@ -45,7 +45,7 @@ In addition, help for any git command can be found by doing `git help <command>`
 Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
 
 ### The can't be bothered model
-If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the commit).
+If you have a small change you want to make and can't be bothered dealing with `git`, make the change, generate a patch and then email the patch to an appropriate IMP developer (or, better yet, open up an [issue](https://github.com/salilab/imp/issues?state=open) with the patch as a [gist](https://gist.github.com/)).
 
 `git diff HEAD > patch`
 
