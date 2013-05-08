@@ -9,7 +9,7 @@ Create a local clone of the git repository:
 
 1. when you want to update IMP, use `git imp update`. This will update your repository and show you any new entries in the `ChangeLog.md`.
 
-###  IMP develop vs. IMP master branch
+### Which branch to use: develop vs. master
 - `master`: The master branch is the latest IMP release. It is updated with bug fixes when needed and a new release is made every 6 months. Use this branch if you want a stable IMP version to use and are not frequently contributing code back to IMP.
 
 - `develop`: The develop branch is where we work on developing the next release. As it is where people commit new features and functionality, it is more up to date than release, but also less stable (functionality can change and break). If you are using the develop branch, you should update relatively frequently as old versions are not supported.
