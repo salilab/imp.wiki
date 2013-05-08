@@ -16,7 +16,7 @@ Create a local clone of the git repository:
 
 To switch branches do `git checkout develop` or `git checkout master`.
 
-## If you are using IMP and writing code for your own use (not committing to IMP in the near future)
+## If you are using IMP and writing code for your own use
 
 * Clone IMP.
 * You can put your code into the `scratch` module (or anywhere else, but the `scratch` module is an empty module created for this purpose).
