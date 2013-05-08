@@ -3,9 +3,11 @@ Create a local clone of the git repository:
 
 1.  Use `git clone ssh://git@github.com/salilab/imp.git` to clone the shared hierarchy locally. This might not work if you're behind a firewall or on a private network - but many such setups allow web traffic, so you can try `git clone https://<username>@github.com/salilab/imp` instead.
 
-1. run `./setup_git.py` to configure format checks and `git flow`
+1. run `./setup_git.py` to configure format checks, `submodules` and add IMP-specific commands to `git`.
 
 1. checkout either the master (release) or develop branch (see below): `git checkout master` or `git checkout develop`
+
+1. when you want to update IMP, use `git imp update`. This will update your repository and show you any new entries in the `ChangeLog.md`.
 
 ###  IMP develop vs. IMP master branch
 - `master`: The master branch is the latest IMP release. It is updated with bug fixes when needed and a new release is made every 6 months. Use this branch if you want a stable IMP version to use and are not frequently contributing code back to IMP.
@@ -59,25 +61,22 @@ Description of the commit and possible a reference to the related issue like #12
 1. `git push origin develop`
 
 ### Large changes that take a long time or you want to share prior to committing to develop
-If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `git flow` `feature` branch.
+If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `feature` branch.
 
-Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use an imp-flow feature branch.
+Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use a feature branch. We provide tools, based on `git-flow` to facilitate this process.
 
-1. `git flow feature start feature_name` to start a new feature branch
-1. Create a README.md describing the branch and do `git add README.md; git commit README.md -m "add README.md"`
+1. `git imp feature start feature_name` to start a new feature branch. This will open up up an editor where you can write a `README.md` for the feature. The contents of the `README.md` will be used to describe the branch as well as the final commit message for the branche when it is merged into `develop`.
 1. `git commit changed_files -m "short commit message"`
-1. `git flow feature publish feature_name` to publish the branch to `github`
-1. `git flow feature track feature_name` initially get the feature branch
-1. `git flow feature pull origin` to get any changes
-1. `git push origin feature/feature_name` to push any new changes to the branch
+1. `git imp feature publish feature_name` to publish the branch to `github`
+1. `git imp feature track feature_name` initially get the feature branch
+1. `git imp feature pull origin` to get any changes
+1. `git imp origin feature/feature_name` to push any new changes to the branch
 
 If you want someone to inspect your changes, you can create a github pull request (see button on top of the github page). Doing this creates a nice environment for people to comment on the code.
 
 When you are done and want to merge into develop do
 
-1. `git rebase develop` to rebase the commits in the branch against the current develop branch. This creates a new IMP version (adding your changes to the current develop branch) so you should probably run tests.
-1. `git rebase -i HEAD~20` to clean up the commit history (eg, remove your `README.md`) and merge commits that aren't by themselves interesting. You may want to simply merge all commits into one, it the branch is not large. **WARNING: never rebase something you have already pushed to a shared branch!**
-1. `git flow feature finish -rF feature_name` to merge into develop. If this results in a last commit that is a merge commit (a message like "Merge..."), then you probably didn't rebase before merging. Use `git reflog` to find the hash of the repository before the merge, and `git reset --hard <hash>` to undo the merge, clean up your branch and try again.  **WARNING: never reset something you have already pushed to a shared branch!**
+1. `git imp feature finish <feature_name>` to merge into develop, using the contents of the `README.md` as the commit message. The `README.md` file is removed before this is done.
 1. `git push origin :feature/<feature_name>` to remove the branch from the github repository if you shared it
 
 ### Developing a new module
