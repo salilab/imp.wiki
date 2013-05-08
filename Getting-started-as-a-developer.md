@@ -49,6 +49,25 @@ If you have a small change you want to make and can't be bothered dealing with `
 
 `git diff HEAD > patch`
 
+### Normal changes
+If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `feature` branch.
+
+Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use a feature branch. We provide tools, based on `git-flow` to facilitate this process.
+
+1. `git imp feature start feature_name` to start a new feature branch. This will open up up an editor where you can write a `README.md` for the feature. The contents of the `README.md` will be used to describe the branch as well as the final commit message for the branche when it is merged into `develop`.
+1. `git commit changed_files -m "short commit message"`
+1. `git imp feature publish feature_name` to publish the branch to `github`, if desired.
+1. `git imp feature track feature_name` initially get the feature branch into another clone.
+1. `git imp feature pull origin` to get any new changes.
+1. `git push origin feature/feature_name` to push any new changes to the branch to github.
+
+If you want someone to inspect your changes, you can create a github pull request (see button on top of the github page). Doing this creates a nice environment for people to comment on the code.
+
+When you are done and want to merge into develop do
+
+1. `git imp feature finish <feature_name>` to merge into develop, using the contents of the `README.md` as the commit message. The `README.md` file is removed before this is done.
+1. `git push origin :feature/<feature_name>` to remove the branch from the github repository if you shared it
+
 ### Small self contained changes to code you know well
 If you are making a small change that you can finish quickly and it is to code you own (and hence aren't interested in having anyone else look at the patch), you should just make the change in the `develop` branch and then push it to the repository.
 
@@ -59,25 +78,6 @@ git commit changed_files -m "title of commit
 Description of the commit and possible a reference to the related issue like #123"
 ```
 1. `git push origin develop`
-
-### Large changes that take a long time or you want to share prior to committing to develop
-If you are making a large change that, for example, touches a bunch of files or will not necessarily be finished before you would like to work on something else IMP related, use a `feature` branch.
-
-Doing this also allows you to share the change with other people to, before it is committed into develop (eg to get them to check it doesn't break anything, or to test it as you are developing it), use a feature branch. We provide tools, based on `git-flow` to facilitate this process.
-
-1. `git imp feature start feature_name` to start a new feature branch. This will open up up an editor where you can write a `README.md` for the feature. The contents of the `README.md` will be used to describe the branch as well as the final commit message for the branche when it is merged into `develop`.
-1. `git commit changed_files -m "short commit message"`
-1. `git imp feature publish feature_name` to publish the branch to `github`
-1. `git imp feature track feature_name` initially get the feature branch
-1. `git imp feature pull origin` to get any changes
-1. `git imp origin feature/feature_name` to push any new changes to the branch
-
-If you want someone to inspect your changes, you can create a github pull request (see button on top of the github page). Doing this creates a nice environment for people to comment on the code.
-
-When you are done and want to merge into develop do
-
-1. `git imp feature finish <feature_name>` to merge into develop, using the contents of the `README.md` as the commit message. The `README.md` file is removed before this is done.
-1. `git push origin :feature/<feature_name>` to remove the branch from the github repository if you shared it
 
 ### Developing a new module
 If you are developing a new module or other large body of related code, create a new module in another repository and develop it against the release version of IMP.
