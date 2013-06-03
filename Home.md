@@ -5,5 +5,6 @@ Welcome to the IMP wiki.
 * [[Getting started as a developer]]
 * [[CMake]]
 * [[Assembling rigid bodies]]
+* [[Internals]]
 
 [Old IMP wiki](http://salilab.org/imp/old-wiki/)
