@@ -26,29 +26,29 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
 
 - classes should have IMPEXAMPLE_DEPRECATED_CLASS_DECL(version) added to their constructor declarations and IMPEXAMPLE_DEPRECATED_CLASS_DEF(version, message) added in their constructors.
 
-     class IMPEXAMPLEEXPORT MyDeprecatedClass {
-     public:
-        IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
-          MyDeprecatedClass(args) {
-             IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
-          }
-        IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
-          MyDeprecatedClass(other_args) {
-             IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
-          }
-     };
+         class IMPEXAMPLEEXPORT MyDeprecatedClass {
+         public:
+            IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
+              MyDeprecatedClass(args) {
+                 IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
+              }
+            IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
+              MyDeprecatedClass(other_args) {
+                 IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
+              }
+         };
 
 - Header should have IMPEXAMPLE_DEPREACTED_HEADER(version, message) in them.
 
-      #ifndef IMP_MY_DEPRECATED_HEADER_H
-      #define IMP_MY_DEPRECATED_HEADER_H
-      IMPEXAMPLE_DEPREACTED_HEADER(2.1, "Use my_new_header.h")
-      ...
-      #endif // IMP_MY_DEPRECATED_HEADER_H
+          #ifndef IMP_MY_DEPRECATED_HEADER_H
+          #define IMP_MY_DEPRECATED_HEADER_H
+          IMPEXAMPLE_DEPREACTED_HEADER(2.1, "Use my_new_header.h")
+          ...
+          #endif // IMP_MY_DEPRECATED_HEADER_H
 
 
 - All things should have in their docs and message should include the IMP version.
 
-      /** \deprecated{Replaced by my_new_function() as of 2.1} */
+          /** \deprecated{Replaced by my_new_function() as of 2.1} */
 
 These will provide runtime and compile time warning messages to users.
