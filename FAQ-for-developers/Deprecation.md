@@ -10,9 +10,9 @@ Our policy is to support code for one release with warning messages and then rem
 that is deprecated should be marked in the following way (where EXAMPLE is replaced by your module name):
 - macros should have an IMPEXAMPLE_DEPRECATED_MACRO(version, replacement) line added within their definition
 
-    #define MY_DEPRECATED_MACRO(args)                                                     \
-            IMPEXAMPLE_DEPRECATED_MACRO(2.1, "You should use MY_NEW_MACRO(args) instead") \
-            do stuff....
+      #define MY_DEPRECATED_MACRO(args)                                                     \
+              IMPEXAMPLE_DEPRECATED_MACRO(2.1, "You should use MY_NEW_MACRO(args) instead") \
+              do stuff....
 
 - functions should have IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(version) added to the end of the definition and IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(version, message) added in their body
 
