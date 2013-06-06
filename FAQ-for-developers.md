@@ -7,3 +7,7 @@ Choose one category
 * [[Scons]]
 * [[Modules]]
 * [[Git]]
+* [[Profiling]]
+* [[Coverage]]
+* [[OpenMP]]
+* [[Deprecation]]
