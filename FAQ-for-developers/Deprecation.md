@@ -16,13 +16,13 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
 
 - functions should have IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(version) added to the end of the definition and IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(version, message) added in their body
 
-       IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(2.1)
-         void my_deprecated_function(args);
+           IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(2.1)
+             void my_deprecated_function(args);
 
-       void my_deprecated_function(args) {
-          IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(2.1, "Use my_new_function(args) instead");
-          do stuff....
-       }
+           void my_deprecated_function(args) {
+              IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(2.1, "Use my_new_function(args) instead");
+              do stuff....
+           }
 
 - classes should have IMPEXAMPLE_DEPRECATED_CLASS_DECL(version) added to their constructor declarations and IMPEXAMPLE_DEPRECATED_CLASS_DEF(version, message) added in their constructors.
 
