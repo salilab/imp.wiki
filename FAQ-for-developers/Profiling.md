@@ -10,6 +10,23 @@ then
 
 - either use environment variables to control profiling as in the web page above
 - or add `-DCMAKE_EXE_LINKER_FLAGS=-ltcmalloc_and_profiler -DCMAKE_SHARED_LINKER_FLAGS=-ltcmalloc_and_profiler -DCMAKE_REQUIRED_FLAGS=-ltcmalloc_and_profiler` to your `cmake` invocation to add the required library to all compilations. This will activate control via IMP flags and classes.
+- more explanations here: http://google-perftools.googlecode.com/svn/trunk/doc/heap_checker.html
+
+- to profile a specific piece of code use:
+
+`#include <IMP/benchmark/Profiler.h>`
+
+add a Profiler before the code you want to profile:
+
+`IMP::benchmark::Profiler pp("prof_out");`
+
+This will produce a prof_out file that can be viewed with pprof tool.
+
+For detection of memory leaks, run your program this way:
+
+`env HEAPCHECK=normal your_program_exe`
+
+it will output the leaks and also produce output file that can be viewed with pprof.
 
 ## Mac
 
