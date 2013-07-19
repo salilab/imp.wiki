@@ -30,15 +30,7 @@ To switch branches do `git checkout develop` or `git checkout master`.
 
 First, clone the IMP repository and checkout the develop branch (see above)
 
-You should probably familiarize yourself with `git`. One of its strong suites is that there are excellent references, and google will find you good answers to almost any question you have (most only [Stack Overflow](http://www.stackoverflow.com). Some good overviews that IMP users have liked can be found at:
-* [The official Git tutorial](http://git-scm.com/book/en/Getting-Started)
-* [A light-weight explanation of most commands and workflows](http://www.atlassian.com/git/)
-* a [git-flow teaser](http://jeffkreeftmeijer.com/2010/why-arent-you-using-git-flow/)
-* the full [git-flow description](http://nvie.com/posts/a-successful-git-branching-model/) with its graphical scheme
-* a [video introducing git](http://www.youtube.com/watch?v=7N6VBtkCHSQ)
-* [10 Things I Hate About Git](http://steveko.wordpress.com/2012/02/24/10-things-i-hate-about-git/).
-
-In addition, help for any git command can be found by doing `git help <command>`.
+You should probably familiarize yourself with `git`. See the [FAQ](Git) for some places to get started.
 
 Then, there are a number of different patterns of writing, committing and contributing back code, depending on the type of changes you want to make. See [Commit flow chart](Commit-flow) for a flow chart of the various commit processes.
 
