@@ -1,6 +1,6 @@
 # Dependencies
 
-IMP needs to keep track of how various IMP::kernel::Particle, IMP::kernel::ScoreState, IMP::kernel::Restraint and other things relate to one another. For example, it needs to know that in order to evaluate a certain IMP::kernel::Restraint, the IMP::kernel::ScoreState managing the IMP::core::RigidBody that one of the restraint's input particles is an IMP::core::RigidMember of needs to be updated.
+IMP needs to keep track of how various IMP::kernel::Particle, IMP::kernel::ScoreState, IMP::kernel::Restraint and other things related to one another. For example, it needs to know that in order to evaluate a certain IMP::kernel::Restraint, the IMP::kernel::ScoreState managing the IMP::core::RigidBody that one of the restraint's input particles is an IMP::core::RigidMember of needs to be updated.
 
 The set of objects that can be involved in the graph are ones derived from IMP::kernel::ModelObject. The IMP::kernel::ModelObject::get_inputs() and IMP::kernel::ModelObject::get_outputs() return the input and output model objects. These lists of inputs and outputs are used to build an IMP::kernel::DependencyGraph, a DAG that relates the data flow between IMP::kernel::ModelObject instances. As the most important type of IMP::kernel::ModelObject is IMP::kernel::ScoreState, IMP::kernel::ModelObject::get_required_score_states() returns all the score states that are upstream in the DAG from that IMP::kernel::ModelObject.
 
