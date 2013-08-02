@@ -1,5 +1,3 @@
-# Deprecating old code
-
 Sometimes it is useful to drop support for code for various reasons, for example
 - it represents a failed experiment
 - there is better functionality that replaced it
