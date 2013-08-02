@@ -8,13 +8,13 @@ Sometimes it is useful to drop support for code for various reasons, for example
 
 Our policy is to support code for one release with warning messages and then remove it in the next. Code
 that is deprecated should be marked in the following way (where EXAMPLE is replaced by your module name):
-- macros should have an IMPEXAMPLE_DEPRECATED_MACRO(version, replacement) line added within their definition
+- macros should have an `IMPEXAMPLE_DEPRECATED_MACRO(version, replacement)` line added within their definition
 
           #define MY_DEPRECATED_MACRO(args)                                                     \
                   IMPEXAMPLE_DEPRECATED_MACRO(2.1, "You should use MY_NEW_MACRO(args) instead") \
                   do stuff....
 
-- functions should have IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(version) added to the end of the definition and IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(version, message) added in their body
+- functions should have `IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(version)` added to the end of the definition and `IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(version, message)` added in their body
 
            IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(2.1)
              void my_deprecated_function(args);
@@ -24,7 +24,7 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
               do stuff....
            }
 
-- classes should have IMPEXAMPLE_DEPRECATED_CLASS_DECL(version) added to their constructor declarations and IMPEXAMPLE_DEPRECATED_CLASS_DEF(version, message) added in their constructors.
+- classes should have `IMPEXAMPLE_DEPRECATED_OBJECT_DECL(version)` or `IMPEXAMPLE_DEPRECATED_VALUE_DECL(version)` added before their constructor declarations and `IMPEXAMPLE_DEPRECATED_OBJECT_DEF(version, message)` or `IMPEXAMPLE_DEPRECATED_VALUE_DEF(version, message)` added in their constructors.
 
          class IMPEXAMPLEEXPORT MyDeprecatedClass {
          public:
@@ -38,7 +38,7 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
               }
          };
 
-- Header should have IMPEXAMPLE_DEPREACTED_HEADER(version, message) in them.
+- Header should have `IMPEXAMPLE_DEPREACTED_HEADER(version, message)` in them.
 
           #ifndef IMP_MY_DEPRECATED_HEADER_H
           #define IMP_MY_DEPRECATED_HEADER_H
