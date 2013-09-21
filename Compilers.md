@@ -2,8 +2,8 @@
 
 <table>
 <tr> <td> **Platform** <\td> <td> **Compiler** <\td> <\tr>
-<tr> <td>  Mac OS 10.8 <\td> <td> [clang 3.3](http://clang.llvm.org/cxx_status.html) <\td> <\tr>
-<tr> <td>  Mac OS 10.7 <\td> <td> [clang 3.2](http://clang.llvm.org/cxx_status.html) <\td> <\tr>
-<tr> <td>  RHEL 6 <\td> <td> [gcc 4.4](http://gcc.gnu.org/projects/cxx0x.html) <\td> <\tr>
-<tr> <td>  Fedora 19 <\td> <td> [gcc 4.8](http://gcc.gnu.org/projects/cxx0x.html) <\td> <\tr>
-</table>
+<tr> <td>  Mac OS 10.8 <\td> <td> <a href="http://clang.llvm.org/cxx_status.html">clang 3.3<\a> <\td> <\tr>
+<tr> <td>  Mac OS 10.7 <\td> <td> <a href="http://clang.llvm.org/cxx_status.html">clang 3.2<\a> <\td> <\tr>
+<tr> <td>  RHEL 6 <\td> <td> <a href="http://gcc.gnu.org/projects/cxx0x.html">gcc 4.4</a><\td> <\tr>
+<tr> <td>  Fedora 19 <\td> <td> <a href="http://gcc.gnu.org/projects/cxx0x.html">gcc 4.8</a> <\td> <\tr>
+<tr> <td>  Windows <\td> <td> <a href="http://msdn.microsoft.com/en-us/library/vstudio/hh567368.aspx">VC 10</a> <\td> <\tr></table>
