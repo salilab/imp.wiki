@@ -1,7 +1,7 @@
 This page details tools that can help you nicely format your source code.
 
 ## C++
-As of 3.4, [clang-format](http://clang.llvm.org/docs/ClangFormat.html) can nicely clean up all IMP code. You can find instructions to use it from within various editors on the linked page. To enable use of clang format indentation when you press tab in C++ mode emacs, add the following to your emacs config
+As of llvm 3.4, [clang-format](http://clang.llvm.org/docs/ClangFormat.html) can nicely clean up all IMP code. You can find instructions to use it from within various editors on the linked page. To enable use of clang format indentation when you press tab in C++ mode emacs, add the following to your emacs config
 
     (load "~/src/dotfiles/lib/clang-format.el")
     (global-set-key [C-M-tab] 'clang-format-region)
