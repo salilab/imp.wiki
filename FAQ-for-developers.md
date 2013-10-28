@@ -11,3 +11,4 @@ Choose one category
 * [[OpenMP]]
 * [[Deprecation]]
 * [[Compilers]]
+* [[Code formatting]]
