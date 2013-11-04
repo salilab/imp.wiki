@@ -1,5 +1,5 @@
 ## Why use CMake
-IMP is now build using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes. When used with `ninja` compilation starts almost instantly.
+IMP is now built using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes. When used with `ninja` compilation starts almost instantly.
 
 See [Differences from SCons] below if you are moving from building IMP with scons.
 
