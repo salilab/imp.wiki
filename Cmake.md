@@ -74,7 +74,7 @@ CMake does not support in source builds. They are a bad idea anyway.
 
 Many compiler flags that were controlled by scons flags are things you should set directly with cmake. For example, for C++ 11, you should add
 - `-std=c++11` for `clang++` or `g++` > 4.7
-- `-std=gnu++0x` for `g++` `4.2` to `4.6`
+- `-std=gnu++0x` for `g++` `4.3` to `4.6`
 
 or `-fcolor-diagnostics` for `clang++`.
 
