@@ -13,6 +13,6 @@ LLVM 3.4 can be installed in homebrew by doing `brew tab homebrew/versions` then
 
 ## Python
 _autopep8_ does a pretty good job cleaning up Python code when passed the `--aggressive` flag (it doesn't fix long lines otherwise). To install it run
-`pip install --upgrade autopep8`. You may have to use _easy_install_ to install _pip_ first: `easy_install pip`.
+`pip install --upgrade autopep8`. You may have to use _easyinstall_ to install _pip_ first: `easy_install pip`.
 
-You can make it so that emacs runs python files through `autopep8` on save with [py-autopep8.el](https://github.com/paetzke/py-autopep8.el). Be sure to modify it to use the `--aggressive` flag by changing the appropriate line to `   (if (zerop (call-process "autopep8" nil errbuf nil "--in-place" "--aggressive" "--aggressive" tmpfile))`.
+You can make it so that emacs runs python files through _autopep8_ on save with [py-autopep8.el](https://github.com/paetzke/py-autopep8.el). Be sure to modify it to use the `--aggressive` flag by changing the appropriate line to `   (if (zerop (call-process "autopep8" nil errbuf nil "--in-place" "--aggressive" "--aggressive" tmpfile))`.
