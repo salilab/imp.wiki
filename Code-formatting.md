@@ -16,7 +16,7 @@ To enable use of clang format indentation when you press tab in C++ mode emacs, 
 You can also run _clang-format_ from the command line to fix files in place: `clang-format -i --style=Google filename.cpp`.
 
 #### Installation
-LLVM 3.4 can be installed in homebrew by doing `brew tab homebrew/versions` then `brew install llvm34 --with-clang`.
+LLVM 3.4 can be installed in homebrew by doing `brew tab homebrew/versions` then `brew install --HEAD llvm34 --with-clang`.
 
 ## Python
 _autopep8_ does a pretty good job cleaning up Python code when passed the `--aggressive` flag (it doesn't fix long lines otherwise). 
