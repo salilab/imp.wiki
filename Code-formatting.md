@@ -3,6 +3,15 @@ This page details tools that can help you nicely format your source code.
 ## C++
 As of llvm 3.4, [clang-format](http://clang.llvm.org/docs/ClangFormat.html) can nicely clean up all IMP code. It can be used from within [various editors](http://clang.llvm.org/docs/ClangFormat.html). 
 
+#### Vim
+Download [clang-format.py](https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/clang-format.py)
+and put
+```
+map <C-K> :pyf <path-to-this-file>/clang-format.py<CR>
+imap <C-K> <ESC>:pyf <path-to-this-file>/clang-format.py<CR>i
+```
+in your `.vimrc` (see also [this link](http://clang.llvm.org/docs/ClangFormat.html))
+
 #### Emacs
 To enable use of clang format indentation when you press tab in C++ mode emacs, add the following to your emacs config
 
