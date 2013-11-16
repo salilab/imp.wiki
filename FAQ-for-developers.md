@@ -12,3 +12,4 @@ Choose one category
 * [[Deprecation]]
 * [[Compilers]]
 * [[Code formatting]]
+* [[Eigen]]
