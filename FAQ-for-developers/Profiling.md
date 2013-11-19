@@ -1,6 +1,4 @@
-# Profiling your code
-
-## Linux
+# Linux
 
 On linux you can use [gperftools](http://code.google.com/p/gperftools/?redir=1) for code profiling. The key bits are:
 - install `gperftools` (available as a pre-built package on most platforms)
@@ -30,6 +28,6 @@ For detection of memory leaks, run your program this way:
 
 it will output the leaks and also produce output file that can be viewed with pprof.
 
-## Mac
+# Mac
 
-On a Mac, you can use the `Instruments` program that is part of the developer tools. It is pretty straight forwards to use.
+On a Mac, you can use the `Instruments` program that is part of the developer tools. It is pretty straight forwards to use and can do cpu profiling, memory profile, leak checking etc. It is currently located in `/Applications/Xcode.app/Contents/Applications/Instruments.app/`.
