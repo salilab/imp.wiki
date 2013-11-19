@@ -6,7 +6,10 @@ On linux you can use [gperftools](http://code.google.com/p/gperftools/?redir=1) 
 - install `gperftools` (available as a pre-built package on most platforms)
 - make sure debugging symbols are being included in your build by, with `g++` or `clang++` adding `-g` to your `CMAKE_CXX_FLAGS`.
 
-then
+then if you are using a program that used the IMP.base flags support
+- you can add the flag `--cpu-profiling` to profile the whole program
+
+if not 
 
 - either use environment variables to control profiling as in the web page above
 - or add `-DCMAKE_EXE_LINKER_FLAGS=-ltcmalloc_and_profiler` `-DCMAKE_SHARED_LINKER_FLAGS=-ltcmalloc_and_profiler` `-DCMAKE_REQUIRED_FLAGS=-ltcmalloc_and_profiler` to your `cmake` invocation to add the required library to all compilations. This will activate control via IMP flags and classes. Note that the name of the library might be different on your system.
