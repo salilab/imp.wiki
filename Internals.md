@@ -6,3 +6,4 @@ These pages describe how various internals of IMP work. They are here for mainta
 * [[Evaluation]]
 * [[Close pairs lists]]
 * [[RMF]]
+* [[Building]]

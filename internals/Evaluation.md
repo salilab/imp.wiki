@@ -1,3 +1,5 @@
+# Evaluation
+
 Evaluation of a scoring function has three stages
 
 1. Update of IMP::kernel::ScoreState objects. These must be done in a partially ordered manner as some depend on one another (e.g., the contents of a non-bonded list depend on the coordinates of a member of a rigid body). The order is computed as part of the [[Dependencies]]. When OpenMP is used, independent ScoreStates are updated in parallel
