@@ -5,4 +5,4 @@ These pages describe how various internals of IMP work. They are here for mainta
 * [[Dependencies]]
 * [[Evaluation]]
 * [[Close pairs lists]]
-* [[IMP.rmf]]
+* [[RMF]]
