@@ -1,10 +1,8 @@
 ## Why use CMake
 IMP is now built using CMake. The key advantage of cmake over scons is that cmake separates the configure and build phases making edit, build, test loops much faster when you make small changes. When used with `ninja` compilation starts almost instantly.
 
-See [Differences from SCons] below if you are moving from building IMP with scons.
-
 ## Building IMP with CMake
-There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the imp source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
+There are two different ways to configure with `cmake`, one is to run `cmake` in a fresh directory passing some options on the command line and the other is to run `ccmake` and use its editor to change options. For both, assume you are in a directory called `debug` and the IMP source is in a directory at `../imp`. We are using the default of makefiles for the actual building.
 
 ### Configuring with cmake
 To configure and build as simply as possible do
@@ -28,9 +26,9 @@ You can run `ccmake` after running `cmake` as above if you want, too. Running it
 
 ### Further configuration options
 
-You can use `ninja` instead, if it is available by passing `-G Ninja` to the `(c)cmake` call. That is highly recommended when it is available.
+You can use `ninja` instead if it is available by passing `-G Ninja` to the `(c)cmake` call. That is highly recommended when it is available.
 
-Various aspects of IMP build behavior can be controlled via various variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`) or by passing them with `-D` in a call to `cmake`. Key ones include:
+Various aspects of IMP build behavior can be controlled via variables. These can be set interactively using `ccmake` (eg `ccmake ../imp`) or by passing them with `-D` in a call to `cmake`. Key ones include:
 - `IMP_DISABLED_MODULES`: A colon-separated list of disabled modules.
 - `IMP_MAX_CHECKS`: One of `NONE`, `USAGE`, `INTERNAL` to control what check levels will be supported.
 - `IMP_MAX_LOG`: One of `SILENT`, `PROGRESS`, `TERSE`, `VERBOSE` to control what log levels are supported.
@@ -45,13 +43,13 @@ An equivalent of the scons `fast` build is to set
 ## Testing IMP
 Test are run using `ctest`. A good start is to run `ctest --output-on-failure`.
 
-Note that things required by the tests are not built automatically; you have to build them first. We may change this, but we could never really get it right with `scons`.
+Note that things required by the tests are not built automatically; you have to build them first.
 
-Tests are labeled with the module name and are named after the file that is run, so to run just the expensive tests in the `atom` module, use `ctest -L "^IMP.atom$" -R expensive`.
+Tests are labeled with the module name and the type and cost of the test, so to run just the expensive tests in the `atom` module, use `ctest -L "^IMP\.atom\-test\-.*EXPENSIVE"`.
 
-Benchmarks are tests with an extra label `benchmark`; examples are tests with an extra label `example`.
+Benchmarks are simply tests labeled as `benchmark`; examples are tests labeled as `example`.
 
 ## CMake usage in IMP
-CMake is configured in IMP using a `CMakeLists.txt` file in each application and module bin, src, test and example directory. These `CMakeLists.txt` are auto generated via `build/tools/setup_cmake.py` which is run automatically every time `cmake` is run. These files are stored in the repository so adding or removing files causes changes that get picked up by cmake when others check out your changes.
+CMake is configured in IMP using a `CMakeLists.txt` file in each application and module bin, src, test and example directory. These `CMakeLists.txt` are auto generated via `tools/build/setup_cmake.py` which is run automatically every time `cmake` is run.
 
-Modules that need to do custom configuration work (see base), can put CMake code in a `Setup.cmake` file in their module directory.
+Modules that need to do custom configuration work can put CMake code in a `Setup.cmake` file in their module directory (see the `base` module for an example).
