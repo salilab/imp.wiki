@@ -40,6 +40,8 @@ An equivalent of the scons `fast` build is to set
 - `IMP_MAX_CHECKS=NONE`
 - `IMP_MAX_LOG=SILENT`
 
+There also are a [variety of standard cmake options](http://www.cmake.org/Wiki/CMake_Useful_Variables) which control the build. In particular, if you have dependencies installed in non-standard locations, you may need to set the `CMAKE_INCLUDE_PATH` and `CMAKE_LIBRARY_PATH` variables so that cmake can find them.
+
 ## Testing IMP
 Test are run using `ctest`. A good start is to run `ctest --output-on-failure`.
 
