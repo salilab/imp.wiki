@@ -91,4 +91,4 @@ If you are doing a major rewrite of a module, or have made the module publish an
 The other approach is to clone the old module, but that creates lots of duplicate code that has to be maintained in parallel, something that is always to be avoided if possible.
 
 ### Bug fixes to releases
-If you are making a bug fix that will go into develop as well as patch the last release, use one of the other mechanisms and then open an issue assigned to `drussel` or `benmwebb` and connected to the milestone for the next point release (eg a milestone with a name like `IMP 2.0.1 point release`).
+If you are making a bug fix that will go into develop as well as patch the last release, use one of the other mechanisms and then open an issue assigned to `benmwebb` and connected to the milestone for the next point release (e.g. a milestone with a name like `IMP 2.0.1 point release`).
