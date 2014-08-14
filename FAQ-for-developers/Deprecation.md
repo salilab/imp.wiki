@@ -12,6 +12,15 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
                   IMPEXAMPLE_DEPRECATED_MACRO(2.1, "You should use MY_NEW_MACRO(args) instead") \
                   do stuff....
 
+- class methods should have `IMPEXAMPLE_DEPRECATED_METHOD_DECL(version)` added to the end of the definition and `IMPEXAMPLE_DEPRECATED_METHOD_DEF(version, message)` added in their body
+
+         class IMPEXAMPLEEXPORT MyClass {
+           IMPEXAMPLE_DEPRECATED_METHOD_DECL(2.1)
+           void my_deprecated_method(args) {
+             IMPEXAMPLE_DEPRECATED_METHOD_DEF(2.1, "Use my_new_method(args) instead");
+             do stuff....
+           }
+
 - functions should have `IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(version)` added to the end of the definition and `IMPEXAMPLE_DEPRECATED_FUNCTION_DEF(version, message)` added in their body
 
            IMPEXAMPLE_DEPRECATED_FUNCTION_DECL(2.1)
@@ -24,19 +33,19 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
 
 - classes should have `IMPEXAMPLE_DEPRECATED_OBJECT_DECL(version)` or `IMPEXAMPLE_DEPRECATED_VALUE_DECL(version)` added before their constructor declarations and `IMPEXAMPLE_DEPRECATED_OBJECT_DEF(version, message)` or `IMPEXAMPLE_DEPRECATED_VALUE_DEF(version, message)` added in their constructors.
 
-         class IMPEXAMPLEEXPORT MyDeprecatedClass {
+         class IMPEXAMPLEEXPORT MyDeprecatedClass :: public IMP::base::Object {
          public:
-            IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
+              IMPEXAMPLE_DEPRECATED_OBJECT_DECL(2.1)
               MyDeprecatedClass(args) {
-                 IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
+                 IMPEXAMPLE_DEPRECATED_OBJECT_DEF(2.1, "Use MyNewClass instead");
               }
-            IMPEXAMPLE_DEPRECATED_CLASS_DECL(2.1)
+              IMPEXAMPLE_DEPRECATED_OBJECT_DECL(2.1)
               MyDeprecatedClass(other_args) {
-                 IMPEXAMPLE_DEPRECATED_CLASS_DEF(2.1, "Use MyNewClass instead");
+                 IMPEXAMPLE_DEPRECATED_OBJECT_DEF(2.1, "Use MyNewClass instead");
               }
          };
 
-- Header should have `IMPEXAMPLE_DEPREACTED_HEADER(version, message)` in them.
+- Headers should have `IMPEXAMPLE_DEPRECATED_HEADER(version, message)` in them.
 
           #ifndef IMP_MY_DEPRECATED_HEADER_H
           #define IMP_MY_DEPRECATED_HEADER_H
@@ -45,8 +54,8 @@ that is deprecated should be marked in the following way (where EXAMPLE is repla
           #endif // IMP_MY_DEPRECATED_HEADER_H
 
 
-- All things should have in their docs and message should include the IMP version.
+- All things should also use the `\deprecated_at` doxygen macro in their docs:
 
-          /** \deprecated{Replaced by my_new_function() as of 2.1} */
+          /** \deprecated_at{2.1} Replaced by my_new_function(). */
 
-These will provide runtime and compile time warning messages to users.
+These will provide documentation, and runtime and compile time warning messages to users.
