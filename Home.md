@@ -1,11 +1,8 @@
 Welcome to the IMP wiki.
 
+Note that this wiki is obsolete; please refer [to the manual](http://integrativemodeling.org/nightly/doc/manual/) for more up to date information.
+
 * [[FAQ for developers]]
-* [[FAQ for users]]
 * [[Getting started as a developer]]
-* [[CMake]]
 * [[Assembling rigid bodies]]
 * [[Internals]]
-* [[FAQ for building]]
-
-[Old IMP wiki](http://salilab.org/imp/old-wiki/)
