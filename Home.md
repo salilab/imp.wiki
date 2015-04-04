@@ -5,4 +5,3 @@ Note that this wiki is obsolete; please refer [to the manual](http://integrative
 * [[FAQ for developers]]
 * [[Getting started as a developer]]
 * [[Assembling rigid bodies]]
-* [[Internals]]
